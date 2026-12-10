@@ -83,12 +83,18 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .sp-top .logo{width:clamp(180px,50vw,250px);height:clamp(127px,35vw,176px);background:var(--acc);filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .sp-top b{font:700 clamp(38px,10vw,52px)/1 "Oooh Baby",cursive;text-shadow:0 2px 10px rgba(0,0,0,.45)}
 .sp-top small{font:600 14px "DM Sans",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.sp-art{position:relative;z-index:3;pointer-events:none;margin-bottom:-24px;padding:0 8px;display:flex;justify-content:flex-start}
-.sp-art img{display:block;width:min(100%,720px,calc((100svh - 470px)*1.229));min-width:min(100%,300px);height:auto;aspect-ratio:922/750;filter:drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1px #f6f2e9) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.sp-ask{position:relative;z-index:2;margin:0 12px 16px;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.3);padding:26px 0 14px}
+.sp-art{position:relative;z-index:3;pointer-events:none;padding:4px 8px 0;display:flex;justify-content:flex-start}
+.artbox{position:relative;display:block}
+.askhit{position:absolute;left:52.4%;top:1.2%;width:26%;height:20.5%;border:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;transform:rotate(-9deg);animation:askpulse 2.8s ease-out infinite}
+.askhit:active{background:rgba(255,255,255,.18)}
+@keyframes askpulse{0%{box-shadow:0 0 0 0 rgba(253,152,0,.6)}70%{box-shadow:0 0 0 16px rgba(253,152,0,0)}100%{box-shadow:0 0 0 0 rgba(253,152,0,0)}}
+.enteroval{position:relative;z-index:3;display:grid;place-items:center;width:196px;height:74px;margin:10px auto 22px;border-radius:50%;background:var(--acc);border:3px solid #f6f2e9;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(-6deg);color:#fff;font:italic 800 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;-webkit-text-stroke:1px #1b1b1b;text-shadow:2px 2px 0 #1b1b1b,3px 3px 0 #1b1b1b;text-decoration:none}
+.enteroval:active{transform:rotate(-6deg) scale(.96)}
+.sp-art img{display:block;width:min(100%,720px,calc((100svh - 500px)*1.229));min-width:min(100%,300px);height:auto;aspect-ratio:922/750;filter:drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1px #f6f2e9) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.sp-ask{position:relative;z-index:2;margin:0 12px 6px;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.3);padding:10px 0}
 .askf{display:flex;gap:8px;padding:0 14px}
 .askw{position:relative;flex:1;display:flex}
-.askph{position:absolute;left:18px;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:5px;color:var(--mute);font:500 13.5px/1.2 "DM Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.askph{position:absolute;left:18px;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:5px;color:var(--mute);font:500 15px/1.2 "DM Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .askph span{flex:none}
 .askw:focus-within .askph,#askq:not(:placeholder-shown)+.askph{display:none}
 .askf input{flex:1;min-height:52px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
@@ -122,12 +128,12 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <div class="shade"></div>
 <button class="lang sp-lang" data-lang aria-label="Language">NL</button>
 <div class="sp-top"><span class="logo" role="img" aria-label="Boa Vista logo"></span><small>Silver Coast · Alfeizerão</small></div>
-<div class="sp-art"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers presenting the sign"></div>
 <div class="sp-ask">
-<form class="askf" id="askf" role="search"><span class="askw"><input id="askq" type="search" placeholder=" " aria-label="Ask Kristoff &amp; Simon"><label for="askq" class="askph"><span data-k="askPh1">Where can we surf?</span><span data-k="askPh2">Pizza tonight?</span></label></span><button type="submit" class="askbtn" aria-label="Ask"><img src="img/ask-btn.png" alt="Ask"></button></form>
+<form class="askf" id="askf" role="search"><span class="askw"><input id="askq" type="search" placeholder=" " enterkeyhint="search" aria-label="Ask Kristoff &amp; Simon"><label for="askq" class="askph"><span data-k="askPh1">Where can we surf?</span><span data-k="askPh2">Pizza tonight?</span></label></span></form>
 <div class="list" id="askres"></div>
-<a class="enter" href="#menu"><span>Enter</span></a>
 </div>
+<div class="sp-art"><span class="artbox"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers presenting the sign"><button type="submit" form="askf" class="askhit" aria-label="Ask"></button></span></div>
+<a class="enteroval" href="#menu">Enter</a>
 </div>
 </section>
 
@@ -425,7 +431,7 @@ mail:"Mail",wa:"WhatsApp",ig:"Instagram",site:"Website",emerg:"Emergency",emergT
 wifi:"Wi-Fi",net:"Network",pw:"Password",tapPin:"Tap a pin to see the tip.",km:"km from the house"},
 nl:{nHome:"Menu",nHouse:"Huis",nBeach:"Strand",nSport:"Sport",nEat:"Eten",nFun:"Fun",nMap:"Kaart",
 welcome:"Welkom in Boa Vista",hello:"Olá! Wij zijn {A} & {B}. Voel je thuis — en vraag ons gerust alles.",
-gmaps:"Al onze plekken in Google Maps",gmapsS:"Restaurants, surf en activiteiten — één lijst",ctaC:"Contacteer {B} & {A}",askSub:"Olá! Voel je thuis — en vraag ons gerust alles.",askPh1:"Waar surfen?",askPh2:"Pizza vanavond?",askPh:"Surfen vandaag? Pizza vanavond? Padel?",askBtn:"Vraag",askNone:"Dat staat nog niet in de app —",qSurf:"Waar kunnen we surfen?",qPizza:"Pizza vanavond?",qKids:"Iets voor de kinderen?",qRain:"Regendag?",qPadel:"Padelterrein?",qRoom:"Onze slaapkamers?",contactS:"Mail, bericht of bel",
+gmaps:"Al onze plekken in Google Maps",gmapsS:"Restaurants, surf en activiteiten — één lijst",ctaC:"Contacteer {B} & {A}",askSub:"Olá! Voel je thuis — en vraag ons gerust alles.",askPh1:"Waar kunnen we surfen?",askPh2:"Pizza vanavond?",askPh:"Surfen vandaag? Pizza vanavond? Padel?",askBtn:"Vraag",askNone:"Dat staat nog niet in de app —",qSurf:"Waar kunnen we surfen?",qPizza:"Pizza vanavond?",qKids:"Iets voor de kinderen?",qRain:"Regendag?",qPadel:"Padelterrein?",qRoom:"Onze slaapkamers?",contactS:"Mail, bericht of bel",
 tHouse:"Grondplan",tHouseS:"Kamers, keuken, ruina, zwembad",tBeach:"Stranden",tBeachS:"Zwemmen, surfen, wandelen",tSport:"Sport",tSportS:"Surf · fiets · lopen · padel",tEat:"Eten & drinken",tEatS:"Onze favoriete adressen",tFun:"Fun",tFunS:"Uitstappen & actie",tMap:"Kaart",tMapS:"Alle plekken, per kleur",
 tip:"Tip van de dag",
 houseT:"Het huis",houseB:"We hebben het plan omgedraaid: leven boven voor het zicht, slapen beneden voor de koelte.",
@@ -641,7 +647,7 @@ const QA=[["qSurf","sports",()=>{sF="surf"}],["qPizza","eat",()=>{eF="pizza"}],[
 const RENDER={sports:()=>renderSports(),eat:()=>renderEat(),fun:()=>renderFun(),house:()=>renderHouse()};
 const STOP=new Set("the a an to we can where is are for in of do what how our us and or today tonight any some there here with near best good me my i you de het een waar kunnen is zijn voor van wat hoe en vandaag vanavond iets er hier met dicht beste goed om te mijn ik jullie".split(" "));
 const lab=k=>[UI.en[k],UI.nl[k],k].filter(Boolean).join(" ");
-let HAY=[];function reindex(){HAY=P.map(p=>[p.name,p.nameNl,p.town,p.en,p.nl,lab(p.sub),lab(p.cat),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase())}
+let HAY=[],LABS=[];function reindex(){HAY=P.map(p=>[p.name,p.nameNl,p.town,p.en,p.nl,lab(p.sub),lab(p.cat),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase());LABS=P.map(p=>[lab(p.sub),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase())}
 reindex();
 const HOUSE=Object.entries(ROOMS).map(([k,r])=>({k,r})).concat(OUT.map((o,i)=>({k:"out"+i,r:o})));
 const RHAY=HOUSE.map(h=>[h,(h.k+" "+h.r.en.join(" ")+" "+h.r.nl.join(" ")).toLowerCase()]);
@@ -649,12 +655,12 @@ function ask(){
   const w=$("#askq").value.toLowerCase().replace(/[?!.,;:]/g," ").split(/\s+/).map(x=>x.replace(/['’]s$/,"").replace(/['’]/g,"")).filter(x=>x.length>1&&!STOP.has(x));
   const out=$("#askres");if(!w.length){out.innerHTML="";return}
   const hit=(s,x)=>s.includes(x)||(x.length>4&&s.includes(x.slice(0,-1)));
-  const sc=P.map((p,i)=>({p,s:w.reduce((a,x)=>a+(hit(HAY[i],x)?(p.name.toLowerCase().includes(x)?3:1):0),0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s||byKm(a.p,b.p)).slice(0,8);
+  const sc=P.map((p,i)=>({p,s:w.reduce((a,x)=>a+(hit(HAY[i],x)?(p.name.toLowerCase().includes(x)?3:hit(LABS[i],x)?2:1):0),0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s||byKm(a.p,b.p)).slice(0,8);
   const rooms=RHAY.map(([h,s])=>[h,w.reduce((n,x)=>n+(hit(s,x)?((h.r.en[0]+" "+h.r.nl[0]).toLowerCase().includes(x)?3:1):0),0)]).filter(([h,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([h])=>`<article class="pc"><h3><span class="dot" style="background:var(--acc)"></span>${esc(h.r[L][0])}</h3><p>${esc(h.r[L][1])}</p><div class="acts"><button class="btn" data-room="${h.k}">${ic("i-plan")}${esc(t("tHouse"))}</button></div></article>`);
   out.innerHTML=(rooms.join("")+sc.map(o=>card(o.p)).join(""))||`<p class="empty">${esc(t("askNone"))} <a href="#contact">${esc(t("ctaC"))}</a></p>`;
 }
 $("#askq").addEventListener("input",ask);
-$("#askf").addEventListener("submit",e=>{e.preventDefault();ask();$("#askq").blur();$("#askres").scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("#askf").addEventListener("submit",e=>{e.preventDefault();if(!$("#askq").value.trim()){$("#askq").focus();return}ask();$("#askq").blur();$("#askres").scrollIntoView({behavior:"smooth",block:"nearest"})});
 /* ===== Map (Google Maps embed) ===== */
 let mF="all",sel=null,mapSrc="";
 const gq=(q,z)=>`https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${z}&hl=${L}&output=embed`;
@@ -770,7 +776,7 @@ try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONF
 applyLang();show();
 loadPlaces();
 /* ===== Auto-update: if a newer version is online, reload it (iPhone home-screen apps keep old copies) ===== */
-const APP_VERSION="2026-12-10.7";
+const APP_VERSION="2026-12-10.8";
 function checkVersion(){
   if(location.protocol!=="https:"||!location.hostname.endsWith("github.io"))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
