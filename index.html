@@ -87,7 +87,10 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .sp-art img{display:block;width:min(100%,720px,calc((100svh - 470px)*1.229));min-width:min(100%,300px);height:auto;aspect-ratio:922/750;filter:drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1px #f6f2e9) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .sp-ask{position:relative;z-index:2;margin:0 12px 16px;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.3);padding:26px 0 14px}
 .askf{display:flex;gap:8px;padding:0 14px}
-.askf input{flex:1;min-height:50px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
+.askw{position:relative;flex:1;display:flex}
+.askph{position:absolute;left:19px;top:50%;transform:translateY(-50%);display:grid;color:var(--mute);font:500 15px/1.25 "DM Sans",sans-serif;pointer-events:none}
+.askw:focus-within .askph,#askq:not(:placeholder-shown)+.askph{display:none}
+.askf input{flex:1;min-height:58px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
 .askf button{min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--acc);color:#0f172a;font:700 17px "DM Sans",sans-serif;cursor:pointer}
 .askf .askbtn{padding:0;background:none;min-height:0;border-radius:0;flex:none;display:grid;place-items:center}.askbtn img{display:block;height:52px;width:auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.25))}.askbtn:active img{transform:scale(.95)}
 .sp-ask .chips{padding:10px 14px 4px;flex-wrap:wrap}
@@ -120,8 +123,7 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <div class="sp-top"><span class="logo" role="img" aria-label="Boa Vista logo"></span><small>Silver Coast · Alfeizerão</small></div>
 <div class="sp-art"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers presenting the sign"></div>
 <div class="sp-ask">
-<form class="askf" id="askf" role="search"><input id="askq" type="search" aria-label="Ask Kristoff &amp; Simon"><button type="submit" class="askbtn" aria-label="Ask"><img src="img/ask-btn.png" alt="Ask"></button></form>
-<div class="chips" id="qchips"></div>
+<form class="askf" id="askf" role="search"><span class="askw"><input id="askq" type="search" placeholder=" " aria-label="Ask Kristoff &amp; Simon"><label for="askq" class="askph"><span data-k="askPh1">Where can we surf?</span><span data-k="askPh2">Pizza tonight?</span></label></span><button type="submit" class="askbtn" aria-label="Ask"><img src="img/ask-btn.png" alt="Ask"></button></form>
 <div class="list" id="askres"></div>
 <a class="enter" href="#menu"><span>Enter</span></a>
 </div>
@@ -398,7 +400,7 @@ let L="en";try{L=localStorage.getItem("bv-lang")||(navNl?"nl":"en")}catch(e){L=n
 const UI={
 en:{nHome:"Menu",nHouse:"House",nBeach:"Beach",nSport:"Sport",nEat:"Eat",nFun:"Fun",nMap:"Map",
 welcome:"Welcome to Boa Vista",hello:"Olá! We're {A} & {B}. Make yourself at home — and ask us anything.",
-gmaps:"All our spots in Google Maps",gmapsS:"Restaurants, surf and activities — one list",ctaC:"Contact {B} & {A}",askSub:"Olá! Make yourself at home — and ask us anything.",askPh:"Surf today? Pizza tonight? Padel?",askBtn:"Ask",askNone:"That's not in the app yet —",qSurf:"Where can we surf?",qPizza:"Pizza tonight?",qKids:"Something for the kids?",qRain:"Rainy day?",qPadel:"Padel court?",qRoom:"Our bedrooms?",contactS:"Mail, message or call",
+gmaps:"All our spots in Google Maps",gmapsS:"Restaurants, surf and activities — one list",ctaC:"Contact {B} & {A}",askSub:"Olá! Make yourself at home — and ask us anything.",askPh1:"Where can we surf?",askPh2:"Pizza tonight?",askPh:"Surf today? Pizza tonight? Padel?",askBtn:"Ask",askNone:"That's not in the app yet —",qSurf:"Where can we surf?",qPizza:"Pizza tonight?",qKids:"Something for the kids?",qRain:"Rainy day?",qPadel:"Padel court?",qRoom:"Our bedrooms?",contactS:"Mail, message or call",
 tHouse:"House plan",tHouseS:"Rooms, kitchen, ruina, pool",tBeach:"Beaches",tBeachS:"Swim, surf, walk",tSport:"Sports",tSportS:"Surf · bike · run · padel",tEat:"Eat & drink",tEatS:"Our favourite tables",tFun:"Fun",tFunS:"Day trips & action",tMap:"Map",tMapS:"Every spot, by colour",
 tip:"Tip of the day",
 houseT:"The house",houseB:"We turned the plan upside down: living upstairs for the view, bedrooms downstairs to stay cool.",
@@ -422,7 +424,7 @@ mail:"Mail",wa:"WhatsApp",ig:"Instagram",site:"Website",emerg:"Emergency",emergT
 wifi:"Wi-Fi",net:"Network",pw:"Password",tapPin:"Tap a pin to see the tip.",km:"km from the house"},
 nl:{nHome:"Menu",nHouse:"Huis",nBeach:"Strand",nSport:"Sport",nEat:"Eten",nFun:"Fun",nMap:"Kaart",
 welcome:"Welkom in Boa Vista",hello:"Olá! Wij zijn {A} & {B}. Voel je thuis — en vraag ons gerust alles.",
-gmaps:"Al onze plekken in Google Maps",gmapsS:"Restaurants, surf en activiteiten — één lijst",ctaC:"Contacteer {B} & {A}",askSub:"Olá! Voel je thuis — en vraag ons gerust alles.",askPh:"Surfen vandaag? Pizza vanavond? Padel?",askBtn:"Vraag",askNone:"Dat staat nog niet in de app —",qSurf:"Waar kunnen we surfen?",qPizza:"Pizza vanavond?",qKids:"Iets voor de kinderen?",qRain:"Regendag?",qPadel:"Padelterrein?",qRoom:"Onze slaapkamers?",contactS:"Mail, bericht of bel",
+gmaps:"Al onze plekken in Google Maps",gmapsS:"Restaurants, surf en activiteiten — één lijst",ctaC:"Contacteer {B} & {A}",askSub:"Olá! Voel je thuis — en vraag ons gerust alles.",askPh1:"Waar kunnen we surfen?",askPh2:"Pizza vanavond?",askPh:"Surfen vandaag? Pizza vanavond? Padel?",askBtn:"Vraag",askNone:"Dat staat nog niet in de app —",qSurf:"Waar kunnen we surfen?",qPizza:"Pizza vanavond?",qKids:"Iets voor de kinderen?",qRain:"Regendag?",qPadel:"Padelterrein?",qRoom:"Onze slaapkamers?",contactS:"Mail, bericht of bel",
 tHouse:"Grondplan",tHouseS:"Kamers, keuken, ruina, zwembad",tBeach:"Stranden",tBeachS:"Zwemmen, surfen, wandelen",tSport:"Sport",tSportS:"Surf · fiets · lopen · padel",tEat:"Eten & drinken",tEatS:"Onze favoriete adressen",tFun:"Fun",tFunS:"Uitstappen & actie",tMap:"Kaart",tMapS:"Alle plekken, per kleur",
 tip:"Tip van de dag",
 houseT:"Het huis",houseB:"We hebben het plan omgedraaid: leven boven voor het zicht, slapen beneden voor de koelte.",
@@ -568,7 +570,7 @@ const listOr=arr=>arr.length?arr.join(""):`<p class="empty">${esc(t("none"))}</p
 
 /* ===== Home ===== */
 function renderHome(){
-  $("#qchips").innerHTML=QA.map(([k],i)=>`<button class="chip" data-q="${i}">${esc(t(k))}</button>`).join("");ask();
+  ask();
 }
 /* ===== House ===== */
 const ROOMS={
@@ -636,7 +638,6 @@ function renderFun(){
 /* ===== Ask ===== */
 const QA=[["qSurf","sports",()=>{sF="surf"}],["qPizza","eat",()=>{eF="pizza"}],["qKids","fun",()=>{fF="action"}],["qRain","fun",()=>{fF="trips"}],["qPadel","sports",()=>{sF="padel"}],["qRoom","house",()=>{hTab="down";room="bed"}]];
 const RENDER={sports:()=>renderSports(),eat:()=>renderEat(),fun:()=>renderFun(),house:()=>renderHouse()};
-$("#qchips").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const q=QA[b.dataset.q];q[2]();RENDER[q[1]]();location.hash=q[1]});
 const STOP=new Set("the a an to we can where is are for in of do what how our us and or today tonight any some there here with near best good me my i you de het een waar kunnen is zijn voor van wat hoe en vandaag vanavond iets er hier met dicht beste goed om te mijn ik jullie".split(" "));
 const lab=k=>[UI.en[k],UI.nl[k],k].filter(Boolean).join(" ");
 let HAY=[];function reindex(){HAY=P.map(p=>[p.name,p.nameNl,p.town,p.en,p.nl,lab(p.sub),lab(p.cat),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase())}
@@ -768,7 +769,7 @@ try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONF
 applyLang();show();
 loadPlaces();
 /* ===== Auto-update: if a newer version is online, reload it (iPhone home-screen apps keep old copies) ===== */
-const APP_VERSION="2026-12-10.4";
+const APP_VERSION="2026-12-10.5";
 function checkVersion(){
   if(location.protocol!=="https:"||!location.hostname.endsWith("github.io"))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
