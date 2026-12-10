@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boa Vista Portugal | Silver Coast - Alfeizerão</title>
+<meta name="claude:search" content="A mobile guest guide app for a holiday villa on Portugal's Silver Coast. It opens on an ask-the-hosts screen over a sunset panorama, with the two hosts as cartoon butlers, a question box that searches every tip and an Enter button to a stacked menu. Guests browse the house floor plan, beaches, surf and sports spots, restaurants and day trips, see every spot on an illustrated map, and contact the hosts. Like a pocket travel guidebook or villa welcome book, in English and Dutch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=DM+Sans:wght@500;700&family=Oooh+Baby&display=swap" rel="stylesheet">
+<style>
+/* VOICE: two surfer friends showing you their coast — warm, playful, practical
+   IDEA: a pocket azulejo guidebook: cobalt tile bands, hand-lettered tips from the hosts
+   PICTURE: the bay at sunset, villa on the hill, the two hosts as cartoon guides
+   COLOUR and TYPE: site orange #fd9800 + azulejo cobalt + white; the site's fonts: Oooh Baby titles & speech, Albert Sans text, DM Sans UI
+   LAYOUT: phone-first screens in one 760px column, bottom tab bar, hash routes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1830);--ink:light-dark(#0f172a,#eef3ff);--mute:light-dark(#454f5e,#a9b7d2);--acc:#fd9800;--logo:url("data:image/png;base64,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");--blue:light-dark(#1f4e9e,#93b5ff);--blue2:light-dark(#e8effc,#15284c);--coral:light-dark(#b86a00,#ffb547);--line:light-dark(#d8e1f0,#253a60);--card:light-dark(#ffffff,#10213f);--sea:light-dark(#bfe0f2,#0f3158);--land:light-dark(#eef1e1,#1b2b47);--sky1:light-dark(#ff9f70,#0a1a3a);--sky2:light-dark(#ffe3b3,#2a3f78);--sunc:light-dark(#ffd45e,#f3efd8);--cb:#1d9bd6;--cs:var(--blue);--ce:#fd9800;--cf:#e3a019;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231f4e9e'/%3E%3Cpath d='M20 3c5 7 5 10 0 17-5-7-5-10 0-17zM20 37c5-7 5-10 0-17-5 7-5 10 0 17zM3 20c7-5 10-5 17 0-7 5-10 5-17 0zM37 20c-7-5-10-5-17 0 7 5 10 5 17 0z' fill='%23fff' opacity='.92'/%3E%3Ccircle cx='20' cy='20' r='2.6' fill='%23f2b52c'/%3E%3Cpath d='M0 0h7a7 7 0 0 1-7 7zM40 0v7a7 7 0 0 1-7-7zM0 40v-7a7 7 0 0 1 7 7zM40 40h-7a7 7 0 0 1 7-7z' fill='%23fff' opacity='.5'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Sans",sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-family:"Oooh Baby",cursive;line-height:1}
+.chip,.btn,.tabs a,.lang,.cta,.nt,.pl,.meta,.tag{font-family:"DM Sans",sans-serif}
+a{color:var(--blue)}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.app{max-width:760px;margin:0 auto;min-height:100vh;position:relative}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h7M12 4v6M12 14v6M15 12h5"/></symbol>
+<symbol id="i-beach" viewBox="0 0 24 24"><path d="M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2-1.5 4.5-1.5S19 19 21 19M12 15V6M5 10a7 5 0 0 1 14 0z"/></symbol>
+<symbol id="i-sport" viewBox="0 0 24 24"><path d="M6 19C3 15 8 5 19 4c1 10-8 15-13 15zM6 19L19 4M9 12l3 3"/></symbol>
+<symbol id="i-eat" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 8h3v10"/></symbol>
+<symbol id="i-fun" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2-5.4 3.2 1.3-6-4.5-4 6-.6z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h11v12H8zM5 16V4h11"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<div class="app">
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:6px;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line)}
+.hdr .brand{margin-right:auto;text-decoration:none;color:var(--ink);line-height:1.1;display:flex;align-items:center;gap:8px}
+.logo{display:block;width:46px;height:34px;flex:none;background:var(--acc);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.hdr .brand b{display:block;font:700 clamp(22px,6.2vw,28px)/1 "Oooh Baby",cursive;color:var(--ink);white-space:nowrap}.hdr .brand small{display:block;font:500 13px "DM Sans",sans-serif;color:var(--mute);white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:var(--blue);cursor:pointer;text-decoration:none}
+.ib:hover{background:var(--blue2)}
+.lang{height:36px;min-width:44px;padding:0 10px;border-radius:18px;border:1.5px solid var(--blue);background:none;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer}
+.view{padding-bottom:104px}
+</style>
+<header class="hdr">
+<a class="brand" href="#menu"><span class="logo" role="img" aria-label="Boa Vista logo"></span><span><b>Boa Vista Portugal</b><small>Silver Coast · Alfeizerão</small></span></a>
+<a class="ib" href="#contact" aria-label="Contact"><svg class="ico"><use href="#i-chat"/></svg></a>
+<button class="lang" data-lang aria-label="Language">NL</button>
+</header>
+
+<!-- HOME: Ask Kristoff & Simon -->
+<style>
+.splash{position:relative;min-height:100svh;display:flex;flex-direction:column;background:#1e2a44;overflow:hidden}
+.splash .pano{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 55%}
+.splash .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.72) 0%,rgba(15,23,42,.12) 30%,rgba(15,23,42,0) 52%,rgba(15,23,42,.5) 100%)}
+.sp-lang{position:absolute;top:12px;right:12px;z-index:3;color:#fff;border-color:#fff;background:rgba(15,23,42,.25)}
+.sp-top{position:relative;display:grid;justify-items:center;gap:2px;padding:20px 16px 0;color:#fff;text-align:center}
+.sp-top .logo{width:104px;height:74px;background:var(--acc)}
+.sp-top b{font:700 clamp(38px,10vw,52px)/1 "Oooh Baby",cursive;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.sp-top small{font:600 14px "DM Sans",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sp-art{position:relative;margin-top:auto;padding:14px 8px 0;display:flex;justify-content:center}
+.sp-art img{display:block;width:min(100%,740px,calc((100svh - 410px)*1.26));min-width:min(100%,300px);height:auto;aspect-ratio:988/784;filter:drop-shadow(0 0 1.6px #fff) drop-shadow(0 0 1.6px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.sp-ask{position:relative;z-index:2;margin:6px 12px 16px;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.3);padding:14px 0}
+.askf{display:flex;gap:8px;padding:0 14px}
+.askf input{flex:1;min-height:50px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
+.askf button{min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--acc);color:#0f172a;font:700 17px "DM Sans",sans-serif;cursor:pointer}
+.sp-ask .chips{padding:10px 14px 4px}#askres{padding:4px 14px 0}#askres:empty{display:none}
+.enter{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 14px 0;min-height:58px;border-radius:29px;background:var(--acc);color:#0f172a;font:700 20px "DM Sans",sans-serif;text-decoration:none}
+.enter .ico{width:24px;height:24px}
+.cta{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;border-radius:18px;text-decoration:none;background:var(--acc);color:#0f172a;font-weight:700;font-size:17px;line-height:1.2}
+.cta>span{flex:1}.cta .ico{width:28px;height:28px}
+.menu{display:grid;gap:12px;padding:16px 16px 8px}
+.askpill{display:flex;align-items:center;gap:10px;justify-self:start;min-height:52px;padding:4px 18px 4px 4px;border-radius:26px;background:var(--blue2);color:var(--ink);text-decoration:none;font:700 24px/1 "Oooh Baby",cursive}
+.duoav{display:flex}.duoav img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--card);background:#fff}.duoav img+img{margin-left:-12px}
+.mi{display:flex;align-items:center;gap:16px;min-height:90px;padding:8px 16px 8px 8px;border-radius:20px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.mi>img,.mic{width:74px;height:74px;border-radius:15px;object-fit:cover;flex:none}
+.mic{display:grid;place-items:center;background:var(--blue2);color:var(--blue)}.mic .ico{width:34px;height:34px}
+.mi .t{flex:1;font:700 clamp(32px,8.6vw,40px)/1 "Oooh Baby",cursive}
+.mi>.ico{color:var(--mute)}
+.mi.g{background:var(--acc);border-color:var(--acc);color:#0f172a}.mi.g .mic{background:rgba(255,255,255,.4);color:#0f172a}.mi.g>.ico{color:#0f172a}
+body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:none}
+#v-home{padding-bottom:0}#v-menu{padding-bottom:24px}
+</style>
+<section class="view" id="v-home">
+<div class="splash">
+<img class="pano" src="img/panorama.jpg" alt="Sunset over the bay of São Martinho do Porto, seen from Boa Vista">
+<div class="shade"></div>
+<button class="lang sp-lang" data-lang aria-label="Language">NL</button>
+<div class="sp-top"><span class="logo" role="img" aria-label="Boa Vista logo"></span><b>Boa Vista Portugal</b><small>Silver Coast · Alfeizerão</small></div>
+<div class="sp-art"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers"></div>
+<div class="sp-ask">
+<form class="askf" id="askf" role="search"><input id="askq" type="search" placeholder="Surf today? Pizza tonight? Padel?" aria-label="Ask"><button type="submit" data-k="askBtn">Ask</button></form>
+<div class="chips" id="qchips"></div>
+<div class="list" id="askres"></div>
+<a class="enter" href="#menu"><span>Enter</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-menu" hidden>
+<nav class="menu" aria-label="Menu">
+<a class="askpill" href="#home"><span class="duoav"><img src="img/kristoff.jpg" alt=""><img src="img/simon.jpg" alt=""></span>Ask Kristoff &amp; Simon</a>
+<a class="mi" href="#house"><img src="img/house.jpg" alt=""><span class="t" data-k="tHouse">House plan</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi" href="#beaches"><img src="img/dunes.jpg" alt="" style="object-position:50% 62%"><span class="t" data-k="tBeach">Beaches</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi" href="#sports"><img src="img/bike.jpg" alt=""><span class="t" data-k="tSport">Sports</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi" href="#eat"><img src="img/fish.jpg" alt="" style="object-position:50% 40%"><span class="t" data-k="tEat">Eat &amp; drink</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi" href="#fun"><img src="img/dinner.jpg" alt=""><span class="t" data-k="tFun">Fun</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi" href="#map"><span class="mic"><svg class="ico"><use href="#i-map"/></svg></span><span class="t" data-k="tMap">Map</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi" href="#contact"><span class="mic"><svg class="ico"><use href="#i-chat"/></svg></span><span class="t" data-k="contT">Contact</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi g" href="https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7"><span class="mic"><svg class="ico"><use href="#i-map"/></svg></span><span class="t">Google Maps</span><svg class="ico"><use href="#i-ext"/></svg></a>
+</nav>
+</section>
+
+<!-- SHARED: section header, chips, cards -->
+<style>
+.sh{background:var(--tile) 0 0/24px 24px repeat-x;padding:40px 16px 6px;display:flex;gap:12px;align-items:flex-start}
+.sh .av{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--line)}
+.sh h1{font-size:clamp(44px,11vw,60px);margin-top:2px}
+.bub{position:relative;margin:8px 0 0;background:var(--blue2);border-radius:16px;padding:8px 14px;font:700 25px/1.08 "Oooh Baby",cursive;color:var(--ink)}
+.bub::before{content:"";position:absolute;left:-8px;top:12px;border:8px solid transparent;border-right-color:var(--blue2);border-left:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.list{display:grid;gap:12px;padding:4px 16px}
+.sub{font:700 19px "DM Sans",sans-serif;padding:14px 16px 2px;margin:0}
+.cimg{display:block;width:calc(100% + 32px);max-width:none;margin:-14px -16px 12px;aspect-ratio:16/9;object-fit:cover;border-radius:15px 15px 0 0}
+.ph{margin:8px 16px 4px;border-radius:18px;overflow:hidden;display:grid;gap:6px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:clamp(190px,46vw,300px)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;scroll-margin-top:80px;transition:box-shadow .4s}
+.pc.flash{box-shadow:0 0 0 3px var(--coral)}
+.pc h3{font-size:19px;display:flex;gap:8px;align-items:baseline}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.d-b{background:var(--cb)}.d-s{background:var(--cs)}.d-e{background:var(--ce)}.d-f{background:var(--cf)}
+.meta{font-size:14px;color:var(--mute);margin-top:2px}
+.pc p{margin:6px 0 0;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:10px;background:var(--blue2);color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--blue);color:var(--blue);background:none;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn .ico{width:18px;height:18px}.btn.pri{background:var(--blue);color:var(--bg)}
+.empty{color:var(--mute);padding:12px 16px}
+.srch{margin:0 16px;width:calc(100% - 32px);min-height:46px;border-radius:23px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font-size:16px}
+</style>
+
+<!-- HOUSE -->
+<style>
+.plan{margin:6px 16px 0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:10px}
+.plan svg{display:block;width:100%;height:auto}
+.wall{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.fur{fill:none;stroke:var(--mute);stroke-width:1.6}.fur.f{fill:var(--blue2)}.dash{stroke-dasharray:3 5}
+.rm{fill:transparent;cursor:pointer;transition:fill .2s}.rm:hover{fill:color-mix(in srgb,var(--coral) 10%,transparent)}
+.rm.on{fill:color-mix(in srgb,var(--coral) 22%,transparent)}
+.pl{font-weight:700;font-size:27px;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:7px;stroke-linejoin:round}
+.deck{stroke:var(--mute);stroke-width:1.2;opacity:.6}
+.note{font-size:14px;color:var(--mute);padding:6px 18px 0;margin:0}
+.ri{margin:10px 16px 0;padding:14px 16px;border-radius:16px;background:var(--blue2)}
+.ri h3{font-size:21px}.ri p{margin:6px 0 0}.ri{overflow:hidden}.ri .cimg{aspect-ratio:3/2}
+</style>
+<section class="view" id="v-house" hidden>
+<header class="sh"><img class="av" src="img/kristoff.jpg" alt="Kristoff"><div><h1 data-k="houseT">The house</h1><p class="bub" data-k="houseB">We turned the plan upside down: living upstairs for the view, bedrooms downstairs to stay cool.</p></div></header>
+<div class="chips" id="hchips" role="tablist"></div>
+<div class="plan" id="plan-up">
+<svg viewBox="0 0 740 400" role="group" aria-label="Upstairs plan">
+<defs><pattern id="deckp" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6h12" class="deck"/></pattern></defs>
+<path class="rm" data-r="living" d="M12 84L106 18H226V384H60Z" tabindex="0" role="button" aria-label="Living"/>
+<rect class="rm" data-r="kitchen" x="226" y="18" width="160" height="366" tabindex="0" role="button" aria-label="Kitchen"/>
+<rect class="rm" data-r="dining" x="386" y="18" width="148" height="366" tabindex="0" role="button" aria-label="Dining"/>
+<rect x="540" y="18" width="186" height="366" fill="url(#deckp)" pointer-events="none"/>
+<rect class="rm" data-r="terrace" x="540" y="18" width="186" height="366" tabindex="0" role="button" aria-label="Terrace"/>
+<g pointer-events="none">
+<rect class="fur dash" x="74" y="118" width="140" height="170"/>
+<rect class="fur f" x="66" y="136" width="38" height="146" rx="10"/><path class="fur" d="M80 140v138M66 184h38M66 232h38"/>
+<rect class="fur dash" x="146" y="176" width="40" height="84"/>
+<rect class="fur" x="124" y="300" width="28" height="26" rx="6"/><rect class="fur" x="174" y="300" width="28" height="26" rx="6"/>
+<circle class="fur f" cx="42" cy="100" r="13"/>
+<rect class="fur" x="232" y="26" width="290" height="26"/><circle class="fur" cx="404" cy="39" r="7"/><circle class="fur" cx="428" cy="39" r="7"/><rect class="fur" x="466" y="30" width="30" height="18" rx="3"/>
+<rect class="fur f" x="232" y="104" width="38" height="192" rx="4"/>
+<rect class="fur" x="274" y="104" width="56" height="192"/>
+<path class="fur" d="M274 120h56M274 136h56M274 152h56M274 168h56M274 184h56M274 200h56M274 216h56M274 232h56M274 248h56M274 264h56M274 280h56"/>
+<rect class="fur f" x="334" y="104" width="24" height="192" rx="4"/>
+<rect class="fur f" x="414" y="112" width="56" height="170" rx="6"/>
+<path class="fur" d="M402 130v18M402 166v18M402 202v18M402 238v18M482 130v18M482 166v18M482 202v18M482 238v18M434 102h16M434 292h16" stroke-width="5" stroke-linecap="round"/>
+<rect class="fur f" x="604" y="80" width="56" height="190" rx="6"/>
+<path class="fur" d="M592 100v18M592 145v18M592 190v18M592 232v18M672 100v18M672 145v18M672 190v18M672 232v18" stroke-width="5" stroke-linecap="round"/>
+<path class="wall" d="M105 14H730V388H58L8 82Z"/>
+<path class="wall" d="M536 14V92M536 142V388"/>
+<path class="fur" d="M536 142a50 50 0 0 0-50-50"/>
+<path d="M6 82L104 14" stroke="#7fb3e8" stroke-width="5"/><path d="M60 392H530" stroke="#7fb3e8" stroke-width="5"/>
+<text class="pl" x="160" y="74" data-k="pLiving">Living</text>
+<text class="pl" x="306" y="342" data-k="pKitchen">Kitchen</text>
+<text class="pl" x="460" y="342" data-k="pDining">Dining</text>
+<text class="pl" x="633" y="320" data-k="pTerrace">Terrace</text>
+<text class="pl" x="633" y="352">30 m²</text>
+</g>
+</svg>
+</div>
+<div class="plan" id="plan-down" hidden>
+<svg viewBox="0 0 800 470" role="group" aria-label="Downstairs plan">
+<polygon class="rm" data-r="ruina" points="10,110 188,19 279,197 101,288" tabindex="0" role="button" aria-label="Ruina"/>
+<rect class="rm" data-r="bed" x="340" y="172" width="110" height="110" tabindex="0" role="button" aria-label="Bedroom"/>
+<rect class="rm" data-r="bed" x="340" y="306" width="110" height="152" tabindex="0" role="button" aria-label="Bedroom"/>
+<rect class="rm" data-r="bed" x="655" y="172" width="133" height="110" tabindex="0" role="button" aria-label="Bedroom"/>
+<rect class="rm" data-r="bed" x="655" y="306" width="133" height="152" tabindex="0" role="button" aria-label="Bedroom"/>
+<rect class="rm" data-r="bath" x="555" y="222" width="100" height="103" tabindex="0" role="button" aria-label="Bathroom"/>
+<rect class="rm" data-r="bath" x="555" y="325" width="100" height="80" tabindex="0" role="button" aria-label="Bathroom"/>
+<rect class="rm" data-r="bath" x="302" y="250" width="38" height="80" tabindex="0" role="button" aria-label="Bathroom"/>
+<rect class="rm" data-r="hall" x="450" y="172" width="105" height="286" tabindex="0" role="button" aria-label="Hall"/>
+<g pointer-events="none">
+<g transform="rotate(-27.08 144.5 153.5)">
+<rect class="fur f" x="70" y="100" width="26" height="82" rx="7"/><path class="fur" d="M80 104v74"/>
+<circle class="fur" cx="122" cy="92" r="11"/><circle class="fur" cx="152" cy="168" r="11"/>
+<rect class="fur f" x="176" y="58" width="50" height="12"/>
+<rect class="fur f" x="226" y="92" width="14" height="104"/>
+</g>
+<path class="wall" d="M10 110L188 19L279 197L101 288Z"/>
+<path class="wall" d="M279 192L300 192M279 222L300 222"/>
+<g class="fur f"><rect x="358" y="180" width="32" height="58" rx="4"/><rect x="400" y="180" width="32" height="58" rx="4"/><rect x="358" y="392" width="32" height="58" rx="4"/><rect x="400" y="392" width="32" height="58" rx="4"/><rect x="680" y="180" width="32" height="58" rx="4"/><rect x="722" y="180" width="32" height="58" rx="4"/><rect x="680" y="392" width="32" height="58" rx="4"/><rect x="722" y="392" width="32" height="58" rx="4"/></g>
+<path class="fur" d="M358 194h32M400 194h32M358 436h32M400 436h32M680 194h32M722 194h32M680 436h32M722 436h32"/>
+<path class="fur" d="M340 282h110v24H340zM655 282h133v24H655zM367 282v24M395 282v24M423 282v24M688 282v24M721 282v24M754 282v24"/>
+<rect class="fur" x="462" y="228" width="40" height="172"/>
+<path class="fur" d="M462 244h40M462 260h40M462 276h40M462 292h40M462 308h40M462 324h40M462 340h40M462 356h40M462 372h40M462 388h40"/>
+<rect class="fur" x="566" y="232" width="42" height="40"/><circle class="fur" cx="636" cy="250" r="9"/><circle class="fur" cx="572" cy="392" r="7"/><circle class="fur" cx="638" cy="392" r="7"/><circle class="fur" cx="320" cy="300" r="7"/>
+<path class="wall" d="M300 170H790V460H300ZM340 170V250M340 330V460M450 170V460M555 170V200M555 230V460M655 170V460M555 325H655M555 405H655M300 250H340M300 330H340"/>
+<path d="M505 460h36" stroke="var(--card)" stroke-width="8"/><path class="fur" d="M505 460a36 36 0 0 1 36-36" />
+<text class="pl" x="395" y="270" data-k="pRoom">Room</text>
+<text class="pl" x="395" y="328" data-k="pRoom">Room</text>
+<text class="pl" x="721" y="270" data-k="pRoom">Room</text>
+<text class="pl" x="721" y="328" data-k="pRoom">Room</text>
+<text class="pl" x="605" y="315" data-k="pBath">Bath</text>
+<text class="pl" x="605" y="372" data-k="pBath">Bath</text>
+<text class="pl" x="503" y="208" data-k="pHall">Hall</text>
+<text class="pl" x="160" y="234">Ruina</text>
+<text class="pl" x="160" y="264">50 m²</text>
+</g>
+</svg>
+</div>
+<p class="note" id="plannote" data-k="planNote">Tap a room. Plan simplified from the architect's drawing.</p>
+<div class="ri" id="roominfo"></div>
+<div class="list" id="outlist" hidden></div>
+</section>
+
+<!-- BEACHES / SPORTS / EAT / FUN -->
+<section class="view" id="v-beaches" hidden>
+<header class="sh"><img class="av" src="img/simon.jpg" alt="Simon"><div><h1 data-k="beachT">Beaches</h1><p class="bub" data-k="beachB">Tell us your level and we'll tell you which beach works this week.</p></div></header>
+<div class="ph"><img src="img/dunes.jpg" alt="Path through the dunes to the beach" style="object-position:50% 60%"></div>
+<div class="chips" id="bchips"></div><div class="list" id="blist"></div>
+</section>
+<section class="view" id="v-sports" hidden>
+<header class="sh"><img class="av" src="img/simon.jpg" alt="Simon"><div><h1 data-k="sportT">Sports</h1><p class="bub" data-k="sportB">Surf, kite, ride, golf — it's all within half an hour.</p></div></header>
+<div class="chips" id="schips"></div><div id="slist"></div>
+</section>
+<section class="view" id="v-eat" hidden>
+<header class="sh"><img class="av" src="img/kristoff.jpg" alt="Kristoff"><div><h1 data-k="eatT">Eat &amp; drink</h1><p class="bub" data-k="eatB">A coffee is a euro. So is a beer. Book the popular ones ahead.</p></div></header>
+<div class="ph"><img src="img/fish.jpg" alt="Grilled fish at the table" style="object-position:50% 45%"><img src="img/dinner.jpg" alt="Dinner with friends"></div>
+<div class="chips" id="echips"></div>
+<input class="srch" id="esrch" type="search" placeholder="Search" aria-label="Search">
+<div class="list" id="elist" style="margin-top:12px"></div>
+</section>
+<section class="view" id="v-fun" hidden>
+<header class="sh"><img class="av" src="img/kristoff.jpg" alt="Kristoff"><div><h1 data-k="funT">Fun</h1><p class="bub" data-k="funB">Medieval towns, a UNESCO monastery and the biggest wave on earth.</p></div></header>
+<div class="chips" id="fchips"></div><div class="list" id="flist"></div>
+</section>
+
+<!-- MAP -->
+<style>
+.mapbox{position:relative;margin:4px 16px 0;height:min(64vh,560px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+.zb{position:absolute;right:10px;top:10px;display:grid;gap:8px}
+.zb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--blue);display:grid;place-items:center;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 18px 0;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+#msel{padding:12px 16px 0}
+.mbtn{margin:0 16px 4px}
+</style>
+<section class="view" id="v-map" hidden>
+<header class="sh"><img class="av" src="img/simon.jpg" alt="Simon"><div><h1 data-k="mapT">Map</h1><p class="bub" data-k="mapB">Drag to move, tap a pin for our tip.</p></div></header>
+<div class="mbtn"><a class="cta" href="https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7"><svg class="ico"><use href="#i-map"/></svg><span data-k="openG">Open the full list in Google Maps</span><svg class="ico"><use href="#i-ext"/></svg></a></div>
+<div class="chips" id="mchips"></div>
+<div class="mapbox"><svg id="map" role="img" aria-label="Map of the Silver Coast with all spots"></svg>
+<div class="zb"><button id="zin" aria-label="Zoom in"><svg class="ico"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="ico"><use href="#i-minus"/></svg></button><button id="zall" aria-label="Whole region"><svg class="ico"><use href="#i-full"/></svg></button></div></div>
+<div class="legend" id="legend"></div>
+<div id="msel"></div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.gcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;padding:8px 16px}
+.gc{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:14px 16px;display:grid;grid-template-columns:96px 1fr;gap:6px 14px;align-items:center}
+.gc .full{width:96px;height:96px;grid-row:span 2;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--line)}
+.gc h3{font:700 36px/1 "Oooh Baby",cursive}
+.addr{font-size:15px;overflow-wrap:anywhere;color:var(--mute)}
+.gc .acts{grid-column:1/-1}
+.info{margin:0 16px 12px;padding:14px 16px;border-radius:16px;background:var(--blue2)}
+.info h3{font-size:19px}.info p{margin:4px 0 0}
+.big{font:700 34px "DM Sans",sans-serif;color:var(--coral)}
+.foot{display:grid;justify-items:center;gap:8px;padding:18px 16px 8px;text-align:center;color:var(--mute);font-size:15px}.foot .logo{width:120px;height:86px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<section class="view" id="v-contact" hidden>
+<header class="sh"><img class="av" src="img/simon.jpg" alt="Simon"><div><h1 data-k="contT">Contact</h1><p class="bub" data-k="contB">Ask us — that's the part we enjoy most.</p></div></header>
+<div class="gcs" id="gcs"></div>
+<div id="cextra"></div>
+</section>
+
+<!-- TABS -->
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center}
+.tabs>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;max-width:760px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;min-height:58px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:600}
+.tabs a[aria-current=page]{color:var(--coral)}
+</style>
+<nav class="tabs" aria-label="Main"><div>
+<a href="#menu" data-v="menu"><svg class="ico"><use href="#i-home"/></svg><span data-k="nHome">Menu</span></a>
+<a href="#house" data-v="house"><svg class="ico"><use href="#i-plan"/></svg><span data-k="nHouse">House</span></a>
+<a href="#beaches" data-v="beaches"><svg class="ico"><use href="#i-beach"/></svg><span data-k="nBeach">Beach</span></a>
+<a href="#sports" data-v="sports"><svg class="ico"><use href="#i-sport"/></svg><span data-k="nSport">Sport</span></a>
+<a href="#eat" data-v="eat"><svg class="ico"><use href="#i-eat"/></svg><span data-k="nEat">Eat</span></a>
+<a href="#fun" data-v="fun"><svg class="ico"><use href="#i-fun"/></svg><span data-k="nFun">Fun</span></a>
+<a href="#map" data-v="map"><svg class="ico"><use href="#i-map"/></svg><span data-k="nMap">Map</span></a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+{
+/* ===== Settings: fill in WhatsApp numbers (international format, digits only, e.g. 32470123456) and Wi-Fi to show them in the app ===== */
+const CONFIG={
+  A:{name:"Simon",email:"simon@easy-on.be",whatsapp:"",phone:""},     /* blond cartoon */
+  B:{name:"Kristoff",email:"kristoffvr@gmail.com",whatsapp:"",phone:""}, /* curly cartoon */
+  wifi:{name:"",pass:""},
+  mapsList:"https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7",
+  instagram:"https://www.instagram.com/boavista_portugal/",
+  site:"https://www.boavistaportugal.com/",
+  home:[39.49767,-9.07994]
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const navNl=(navigator.language||"").toLowerCase().startsWith("nl");
+let L="en";try{L=localStorage.getItem("bv-lang")||(navNl?"nl":"en")}catch(e){L=navNl?"nl":"en"}
+
+const UI={
+en:{nHome:"Menu",nHouse:"House",nBeach:"Beach",nSport:"Sport",nEat:"Eat",nFun:"Fun",nMap:"Map",
+welcome:"Welcome to Boa Vista",hello:"Olá! We're {A} & {B}. Make yourself at home — and ask us anything.",
+gmaps:"All our spots in Google Maps",gmapsS:"Restaurants, surf and activities — one list",ctaC:"Contact {B} & {A}",askSub:"Olá! Make yourself at home — and ask us anything.",askPh:"Surf today? Pizza tonight? Padel?",askBtn:"Ask",askNone:"That's not in the app yet —",qSurf:"Where can we surf?",qPizza:"Pizza tonight?",qKids:"Something for the kids?",qRain:"Rainy day?",qPadel:"Padel court?",qRoom:"Our bedrooms?",contactS:"Mail, message or call",
+tHouse:"House plan",tHouseS:"Rooms, kitchen, ruina, pool",tBeach:"Beaches",tBeachS:"Swim, surf, walk",tSport:"Sports",tSportS:"Surf · bike · run · padel",tEat:"Eat & drink",tEatS:"Our favourite tables",tFun:"Fun",tFunS:"Day trips & action",tMap:"Map",tMapS:"Every spot, by colour",
+tip:"Tip of the day",
+houseT:"The house",houseB:"We turned the plan upside down: living upstairs for the view, bedrooms downstairs to stay cool.",
+up:"Upstairs",down:"Downstairs & ruina",out:"Outdoor & included",planNote:"Tap a room. Plan simplified from the architect's drawing.",
+pLiving:"Living",pKitchen:"Kitchen",pDining:"Dining",pTerrace:"Terrace",pRoom:"Room",pBath:"Bath",pHall:"Hall",
+beachT:"Beaches",beachB:"Tell us your level and we'll tell you which beach works this week.",
+sportT:"Sports",sportB:"Surf, kite, ride, golf — it's all within half an hour.",
+eatT:"Eat & drink",eatB:"A coffee is a euro. So is a beer. Book the popular ones ahead.",
+funT:"Fun",funB:"Medieval towns, a UNESCO monastery and the biggest wave on earth.",
+mapT:"Map",mapB:"Drag to move, tap a pin for our tip.",openG:"Open the full list in Google Maps",
+contT:"Contact",contB:"Ask us — that's the part we enjoy most.",
+all:"All",surf:"Surf",bike:"Bike",walk:"Run & walk",padel:"Padel",other:"Other",swim:"Swim & kids",wing:"Wing & SUP",bars:"Beach bars",
+near:"Near the house",local:"Portuguese",sea:"Fish & seafood",fine:"Fine & world",pizza:"Pizza & Italian",sweet:"Bakery",drink:"Drinks",market:"Markets",
+trips:"Day trips",action:"Action & kids",
+b:"Beach",s:"Sport",e:"Food",f:"Fun",villa:"Boa Vista",
+route:"Route",maps:"Maps",web:"Website",call:"Call",toBeach:"Beach info",
+search:"Search name, town or dish",none:"Nothing found.",
+surfSchool:"Lessons & boards",surfBeaches:"Surf beaches",walkBeaches:"Coastal walks",golf:"Golf",kite:"Kite & wing",wingSpots:"Wing spots on the bay",
+copy:"Copy",copied:"Copied",copyFail:"Copy blocked — select the text instead",
+mail:"Mail",wa:"WhatsApp",ig:"Instagram",site:"Website",emerg:"Emergency",emergT:"Ambulance, fire, police — free from any phone in Portugal.",
+wifi:"Wi-Fi",net:"Network",pw:"Password",tapPin:"Tap a pin to see the tip.",km:"km from the house"},
+nl:{nHome:"Menu",nHouse:"Huis",nBeach:"Strand",nSport:"Sport",nEat:"Eten",nFun:"Fun",nMap:"Kaart",
+welcome:"Welkom in Boa Vista",hello:"Olá! Wij zijn {A} & {B}. Voel je thuis — en vraag ons gerust alles.",
+gmaps:"Al onze plekken in Google Maps",gmapsS:"Restaurants, surf en activiteiten — één lijst",ctaC:"Contacteer {B} & {A}",askSub:"Olá! Voel je thuis — en vraag ons gerust alles.",askPh:"Surfen vandaag? Pizza vanavond? Padel?",askBtn:"Vraag",askNone:"Dat staat nog niet in de app —",qSurf:"Waar kunnen we surfen?",qPizza:"Pizza vanavond?",qKids:"Iets voor de kinderen?",qRain:"Regendag?",qPadel:"Padelterrein?",qRoom:"Onze slaapkamers?",contactS:"Mail, bericht of bel",
+tHouse:"Grondplan",tHouseS:"Kamers, keuken, ruina, zwembad",tBeach:"Stranden",tBeachS:"Zwemmen, surfen, wandelen",tSport:"Sport",tSportS:"Surf · fiets · lopen · padel",tEat:"Eten & drinken",tEatS:"Onze favoriete adressen",tFun:"Fun",tFunS:"Uitstappen & actie",tMap:"Kaart",tMapS:"Alle plekken, per kleur",
+tip:"Tip van de dag",
+houseT:"Het huis",houseB:"We hebben het plan omgedraaid: leven boven voor het zicht, slapen beneden voor de koelte.",
+up:"Boven",down:"Beneden & ruina",out:"Buiten & inbegrepen",planNote:"Tik op een kamer. Plan vereenvoudigd van de architectentekening.",
+pLiving:"Living",pKitchen:"Keuken",pDining:"Eettafel",pTerrace:"Terras",pRoom:"Kamer",pBath:"Bad",pHall:"Hal",
+beachT:"Stranden",beachB:"Zeg ons je niveau en we vertellen je welk strand deze week werkt.",
+sportT:"Sport",sportB:"Surfen, kiten, fietsen, golf — alles binnen een half uur.",
+eatT:"Eten & drinken",eatB:"Een koffie kost een euro. Een pint ook. Reserveer de populaire adressen.",
+funT:"Fun",funB:"Middeleeuwse stadjes, een UNESCO-klooster en de grootste golf ter wereld.",
+mapT:"Kaart",mapB:"Sleep om te bewegen, tik op een speld voor onze tip.",openG:"Open de volledige lijst in Google Maps",
+contT:"Contact",contB:"Vraag het ons — dat is wat we het liefste doen.",
+all:"Alles",surf:"Surf",bike:"Fiets",walk:"Lopen & wandelen",padel:"Padel",other:"Andere",swim:"Zwemmen & kids",wing:"Wing & SUP",bars:"Strandbars",
+near:"Dicht bij huis",local:"Portugees",sea:"Vis & zeevruchten",fine:"Fijn & wereld",pizza:"Pizza & Italiaans",sweet:"Bakker",drink:"Drinken",market:"Markten",
+trips:"Uitstappen",action:"Actie & kids",
+b:"Strand",s:"Sport",e:"Eten",f:"Fun",villa:"Boa Vista",
+route:"Route",maps:"Maps",web:"Website",call:"Bellen",toBeach:"Strandinfo",
+search:"Zoek naam, dorp of gerecht",none:"Niets gevonden.",
+surfSchool:"Lessen & boards",surfBeaches:"Surfstranden",walkBeaches:"Kustwandelingen",golf:"Golf",kite:"Kite & wing",wingSpots:"Wingspots op de baai",
+copy:"Kopieer",copied:"Gekopieerd",copyFail:"Kopiëren geblokkeerd — selecteer de tekst",
+mail:"Mail",wa:"WhatsApp",ig:"Instagram",site:"Website",emerg:"Noodgeval",emergT:"Ambulance, brandweer, politie — gratis vanaf elke telefoon in Portugal.",
+wifi:"Wifi",net:"Netwerk",pw:"Wachtwoord",tapPin:"Tik op een speld voor de tip.",km:"km van het huis"}};
+const t=k=>(UI[L][k]??UI.en[k]??k).replace("{A}",CONFIG.A.name).replace("{B}",CONFIG.B.name);
+
+/* ===== Places: from the Boa Vista Gids list + boavistaportugal.com ===== */
+const P=[];
+const add=(cat,sub,name,town,lat,lng,en,nl,o)=>P.push(Object.assign({id:"p"+P.length,cat,sub,name,town,lat,lng,en,nl},o||{}));
+/* Beaches */
+add("b","","Baía de São Martinho do Porto","São Martinho do Porto",39.5075,-9.1400,"The bay you see from the terrace: an almost closed shell of calm, shallow, warm water with a boardwalk all the way round. The best swimming on this coast for little ones.","De baai die je vanop het terras ziet: een bijna gesloten schelp van kalm, ondiep en warm water met een plankenpad errond. Dé zwemplek voor kleine kinderen.",{tags:["swim","walk"]});
+add("b","","Passadiços da Baía","São Martinho do Porto",39.50234,-9.14235,"Boardwalk along the bay — and our launch spot for wing foiling.","Plankenpad langs de baai — en onze startplek om te wingen.",{tags:["walk","wing"]});
+add("b","","Praia de Salir do Porto","Salir do Porto",39.50404,-9.14859,"Climb the giant dune, then SUP or wing on the bay.","Beklim de reuzenduin, daarna suppen of wingen op de baai.",{tags:["swim","wing"]});
+add("b","","Praia da Gralha","São Martinho do Porto",39.52596,-9.13091,"Gorgeous cliff walk — and paragliders take off here.","Prachtige wandeling langs de kliffen — hier vertrekken ook paragliders.",{tags:["walk"]});
+add("b","","Praia do Salgado","Salgado",39.54727,-9.1114,"Lovely walk along a wide, wild beach.","Mooie wandeling langs een breed, wild strand.",{tags:["walk"]});
+add("b","","Praia da Foz do Arelho","Foz do Arelho",39.43115,-9.23214,"Surfs on a 330° swell, around 1.2 m @ 7 s. Lots of current — more of a mid-length wave, and hard for kids to get out back. Doesn't work at high tide.","Surfbaar bij 330° swell, ±1,2 m op 7 sec. Veel stroming — eerder een midlength-golf, kinderen geraken er moeilijk door. Werkt niet bij hoogtij.",{tags:["surf"]});
+add("b","","Praia de Rei Cortiço","Foz do Arelho",39.42066,-9.24666,"Wild, big and beautifully empty. Great at 1.6–1.8 m @ 8 s from 340° with 5 knots of wind. Also a top session at 0.6–0.8 m @ 11 s, high to low tide — plenty of good surfers on Mondays.","Wild, groot en heerlijk verlaten. Top bij 1,6–1,8 m op 8 sec uit 340° met 5 knopen wind. Ook een topsessie bij 0,6–0,8 m op 11 sec, van hoog naar laag tij — veel goede surfers op maandag.",{tags:["surf"]});
+add("b","","Baleal","Peniche",39.37168,-9.33836,"Surf central. The Peniche peninsula has beaches facing every direction, so one side is nearly always working.","Surf-hotspot. Het schiereiland van Peniche heeft stranden in alle richtingen, dus er werkt bijna altijd een kant.",{tags:["surf"],img:"baleal.jpg"});
+add("b","","Praia da Areia Branca","Lourinhã",39.26593,-9.33357,"Fun longboard wave at mid tide with little wind (1.9–2.1 m @ 8–9 s, 342°). At 2 m @ 10–11 s from 332° it's top longboarding — a mid-length works great too. When Baleal is packed in summer, come here.","Leuke longboardgolf op half tij met weinig wind (1,9–2,1 m op 8–9 sec, 342°). Bij 2 m op 10–11 sec uit 332°: top longboard, ook een midlength werkt prima. Als Baleal in de zomer overvol is: kom hierheen.",{tags:["surf"]});
+add("b","","Praia das Paredes","Pataias",39.70212,-9.05054,"Low-tide surf with lots of offshore wind; plenty of bodyboarders. Top at 0.6–0.8 m NNW swell @ 11–12 s.","Surf op laag tij met veel offshore wind, veel bodyboarders. Top bij 0,6–0,8 m NNW-swell op 11–12 sec.",{tags:["surf"]});
+add("b","","Praia de Paredes da Vitória","Pataias",39.7019,-9.05056,"Market and bars right on the beach in summer.","In de zomer markt en bars op het strand.",{tags:["bars"]});
+/* Sports */
+add("s","surf","West Surf Project","Peniche",null,null,"Peniche has plenty of surf schools and a few genuinely good teachers — this is one. Ask for Toppie.","Peniche heeft veel surfscholen en een paar echt goede lesgevers — dit is er een. Vraag naar Toppie.",{url:"https://westsurfproject.pt/",img:"surf.jpg"});
+add("s","bike","Irondeer","Nazaré",39.61135,-9.05985,"Serious fleet: gravel, MTB and the newest e-bikes, plus group and private tours along the cliff trails. Ask for Vasco.","Stevige vloot: gravel, MTB en de nieuwste e-bikes, plus groeps- en privétours langs de kliffen. Vraag naar Vasco.",{url:"https://irondeer.pt/",img:"bike.jpg"});
+add("s","bike","CyclinRio Óbidos","Óbidos",39.35965,-9.15731,"Bike rental in Óbidos — they also rent SUPs and kayaks for the lagoon.","Fietsverhuur in Óbidos — ook SUP- en kajakverhuur voor de lagune.");
+add("s","bike","Ecopista","São Martinho do Porto",null,null,"An old railway line turned flat cycle path between São Martinho do Porto and Alfeizerão.","Een oude spoorlijn, nu een vlak fietspad tussen São Martinho do Porto en Alfeizerão.",{q:"Ecopista São Martinho do Porto"});
+add("s","walk","Vineyard loop from the house","Alfeizerão",39.49767,-9.07994,"Our favourite: a 6.5 km walk around the vineyard right by the house.","Onze favoriet: 6,5 km wandelen rond de wijngaard vlak bij het huis.",{nameNl:"Wijngaardlus vanaf het huis",url:"https://www.alltrails.com/explore/map/kaart-31-juli-2025-ad0f7a2",urlL:"AllTrails"});
+add("s","walk","AllTrails & Komoot","",null,null,"Flat along the bay before breakfast, cliff paths in the afternoon or a full day in the hills: the whole area is waymarked and mapped on AllTrails and Komoot.","Vlak langs de baai voor het ontbijt, kliffenpaden in de namiddag of een hele dag in de heuvels: alles is bewegwijzerd en staat op AllTrails en Komoot.",{url:"https://www.komoot.com/",urlL:"Komoot",url2:"https://www.alltrails.com/",url2L:"AllTrails",img:"hike.jpg"});
+add("s","padel","Balance Padel Club","Caldas da Rainha",null,null,"Book a court on Playtomic; rackets for rent.","Boek een terrein via Playtomic; rackets te huur.",{url:"https://playtomic.com/clubs/balance-padel-club",urlL:"Playtomic",q:"Balance Padel Club Caldas da Rainha"});
+add("s","padel","Clube Padel Caldas","Caldas da Rainha",null,null,"Covered courts, bookable on Playtomic.","Overdekte terreinen, te boeken via Playtomic.",{url:"https://clubepadelcaldas.pages.dev/en",q:"Clube Padel Caldas da Rainha"});
+add("s","padel","Padel Clube de Alcobaça","Alcobaça",null,null,"One outdoor court, booked by phone.","Eén buitenterrein, reserveren per telefoon.",{tel:"+351918570995",telL:"+351 918 570 995",q:"Padel Clube de Alcobaça"});
+add("s","kite","Waykeup","Foz do Arelho",null,null,"Kite and wing on the Óbidos lagoon: flat, standing-depth water and a steady Nortada wind. Easy to learn, fast to improve. Ask for Helene.","Kiten en wingen op de lagune van Óbidos: vlak water waar je overal staat en een stevige Nortada-wind. Makkelijk leren, snel beter worden. Vraag naar Helene.",{url:"https://www.waykeup.co/en",img:"kite.jpg"});
+add("s","golf","West Cliffs","Óbidos",null,null,"A true dune links with the ocean in view from nearly every hole.","Een echte duinlinks met zicht op de oceaan vanop bijna elke hole.",{q:"West Cliffs Golf Óbidos"});
+add("s","golf","Praia D'El Rey","Óbidos",null,null,"Pines, high dunes and clifftop Atlantic holes.","Pijnbomen, hoge duinen en holes boven op de kliffen.",{q:"Praia D'El Rey Golf"});
+add("s","golf","Royal Óbidos","Óbidos",null,null,"Seve Ballesteros's last design.","Het laatste ontwerp van Seve Ballesteros.",{q:"Royal Óbidos Golf"});
+add("s","golf","Bom Sucesso","Óbidos",null,null,"Gentler parkland on the lagoon — the best value of the four.","Rustiger parkbaan aan de lagune — de beste prijs van de vier.",{q:"Bom Sucesso Golf Óbidos"});
+/* Fun */
+add("f","trips","Óbidos","Óbidos",39.35724,-9.15786,"A complete medieval town inside its walls, with ginja in little chocolate cups. Be a tourist and buy a sword. Go early or late for the light.","Een volledig middeleeuws stadje binnen zijn muren, met ginja in chocoladebekertjes. Speel toerist en koop een zwaard. Ga vroeg of laat voor het licht.");
+add("f","trips","Alcobaça Monastery","Alcobaça",39.54821,-8.97961,"UNESCO monastery from 1153, the oldest Gothic building in Portugal. Even people who don't like monasteries stay longer than planned.","UNESCO-klooster uit 1153, het oudste gotische gebouw van Portugal. Zelfs wie niet van kloosters houdt, blijft langer dan gepland.",{nameNl:"Klooster van Alcobaça"});
+add("f","trips","Farol da Nazaré","Nazaré",39.6045,-9.08527,"From October to March, watch the biggest waves on earth from the lighthouse. In summer: a pretty fishing town with a funicular.","Van oktober tot maart zie je vanaf de vuurtoren de grootste golven ter wereld. In de zomer: een mooi vissersdorp met een kabelspoor.");
+add("f","trips","Caldas da Rainha","Caldas da Rainha",39.4036,-9.1363,"Lively spa town with a daily open-air fruit market.","Levendige kuurstad met elke dag een openluchtmarkt.");
+add("f","trips","Lagoa de Óbidos","Foz do Arelho",39.415,-9.205,"Portugal's largest coastal lagoon: bird hides on the quiet side, and flamingos outside the summer months.","De grootste kustlagune van Portugal: vogelkijkhutten aan de rustige kant, en flamingo's buiten de zomer.");
+add("f","trips","Aljubarrota","Alcobaça",39.56619,-8.92958,"Flea markets, antiques and vintage.","Rommelmarkten, antiek en vintage.");
+add("f","trips","Tomar","Tomar",39.60538,-8.40431,"Day trip to the Templar town and its Convent of Christ.","Daguitstap naar de tempeliersstad en haar Christusklooster.");
+add("f","trips","Berlengas","Peniche",39.41624,-9.51521,"Wild island archipelago off Peniche.","Wilde eilandengroep voor de kust van Peniche.");
+add("f","action","Berlengoest","Peniche",39.35314,-9.37868,"Boat to Berlenga island: snorkelling, cliff jumping and caves.","Met de boot naar Berlenga: snorkelen, van de rotsen springen en grotten.",{also:["s:other"]});
+add("f","action","Euroindy Karting","Batalha",39.66439,-8.8496,"270cc karts from age 12, and 390cc. Fun, safe and friendly — about €30 for 30 minutes.","Karts van 270cc vanaf 12 jaar, en 390cc. Fun, veilig en vriendelijk — ongeveer €30 voor 30 minuten.",{also:["s:other"]});
+add("f","action","Parque Aventura São Jorge","Porto de Mós",39.63983,-8.84398,"Ropes course for kids up to 7, plus a few ziplines for the older ones. Very friendly.","Touwenparcours voor kinderen tot 7 jaar, plus een paar ziplines voor de ouderen. Heel vriendelijk.");
+add("f","action","Parque Aventura Pousos","Leiria",39.73489,-8.76985,"Ropes course — quite challenging.","Touwenparcours — vrij uitdagend.");
+add("f","action","DOLINAS Climbing","Porto de Mós",39.59913,-8.82286,"Climbing gym and bouldering.","Klimzaal en bouldering.",{also:["s:other"]});
+/* Eat & drink */
+add("e","local","Tasca do TinTin","Alfeizerão",39.49995,-9.10629,"Portuguese tasca just down the road.","Portugese tasca om de hoek.");
+add("e","local","Restaurante Jardim da Vila","Cela",39.53965,-9.03616,"Close to home, Flemish-style cooking: stew, pork tenderloin, pizza. Really tasty, good price, and a friendly Portuguese host who speaks Dutch.","Dicht bij huis, Vlaams getinte keuken: stoverij, varkenshaasje, pizza. Heel lekker, goede prijs, en een vriendelijke Portugese die Nederlands spreekt.");
+add("e","local","Tasca do Janeca","Famalicão",39.55002,-9.0938,"Super friendly, authentic little place. Pure Portuguese: dish of the day, fish, pork, feijoada. Cash only.","Supervriendelijk, authentiek restaurantje. Puur Portugees: dagschotel, vis, varken, feijoada. Enkel cash.");
+add("e","local","Taberna do Manelvina","Salir de Matos",39.443,-9.06907,"Game and sardines — proper local.","Wild en sardines — echt van de streek.");
+add("e","local","Solar dos Amigos","Salir de Matos",39.44116,-9.10231,"Regional favourite. The meat was good; fish and starters less so.","Streekfavoriet. Het vlees was goed, vis en voorgerechten minder.");
+add("e","local","Restaurante O Castigo","Évora de Alcobaça",39.53566,-8.98233,"Steakhouse.","Steakhouse.");
+add("e","local","Restaurante O Cabeço","Maiorga",39.56444,-8.97954,"Portuguese restaurant.","Portugees restaurant.");
+add("e","local","Restaurante Sitiado","Nazaré",39.6058,-9.07467,"Portuguese restaurant.","Portugees restaurant.");
+add("e","local","Restaurante Zé da Génia","Junqueira",39.5073,-9.05592,"Portuguese restaurant.","Portugees restaurant.");
+add("e","local","Adega do Albertino","Caldas da Rainha",39.40158,-9.10189,"Portuguese restaurant.","Portugees restaurant.");
+add("e","local","O Luís","Nazaré",39.60711,-9.07403,"Restaurant in Nazaré.","Restaurant in Nazaré.");
+add("e","local","Maria E V Veríssimo Figueira","Nazaré",39.60213,-9.07335,"Restaurant in Nazaré.","Restaurant in Nazaré.");
+add("e","local","Cabana da Lou","Pataias",39.70426,-9.04809,"Restaurant near the Paredes beaches.","Restaurant bij de stranden van Paredes.");
+add("e","local","Restaurante Anzol","Praia do Salgado",39.5471,-9.10981,"Right on Praia do Salgado.","Vlak aan Praia do Salgado.");
+add("e","local","Bica da Lagoa","Foz do Arelho",39.422,-9.22944,"Tasty, fresh, fair and friendly. Lovely place to sit.","Lekker, vers, eerlijk en vriendelijk. Tof zitten.");
+add("e","local","Távola Lagoa","Foz do Arelho",39.42924,-9.22214,"Restaurant on the lagoon.","Restaurant aan de lagune.");
+add("e","local","Taberna Marginal","São Martinho do Porto",39.50876,-9.13412,"Small plates on the bay. Mixed feelings lately — not what it used to be.","Kleine gerechtjes aan de baai. Gemengde indrukken — minder dan vroeger.");
+add("e","local","Frango da Villa","Batalha",39.64877,-8.83914,"Cheap and tasty chicken: fries, chicken and salad for two ≈ €15. Not cosy — great for takeaway.","Kiekenkot, lekker goedkoop: friet, kip en sla voor 2 ≈ €15. Niet echt gezellig — ideaal om mee te nemen.");
+add("e","local","Roulote Bar Berlenga","Caldas da Rainha",39.45115,-9.12797,"Local snack bar: fresh burgers, homemade sandwiches, local meat.","Lokaal frietkot: verse hamburgers, zelfgemaakte broodjes en lokaal vlees.");
+add("e","local","Rir Sol Bio","Alcobaça",39.54946,-8.97983,"Simple veggie lunch.","Simpele, eenvoudige veggie lunch.");
+add("e","local","Nómade Comida Sustentável","Pataias",39.69079,-9.05531,"Sustainable kitchen near the Paredes beaches.","Duurzame keuken bij de stranden van Paredes.");
+add("e","sea","Restaurante Nova Caravela","São Martinho do Porto",39.51209,-9.14,"Top for fish: great setting, friendly, fair price. Try percebes (goose barnacles) as a starter — not for everyone.","Top voor vis: toffe ligging, vriendelijk, eerlijke prijs. Probeer percebes (eendenmossels) als aperitiefhapje — niet voor iedereen.");
+add("e","sea","Tasca Tópinga","Famalicão",39.53316,-9.08549,"Seafood. On our to-try list.","Zeevruchten. Staat nog op onze to-do-lijst.");
+add("e","sea","Aki-d'el-Mar Marisqueira","Nazaré",39.59073,-9.07348,"Seafood restaurant.","Zeevruchtenrestaurant.");
+add("e","sea","Restaurante Rosa dos Ventos","Nazaré",39.60086,-9.07132,"Fish restaurant.","Visrestaurant.");
+add("e","fine","Sem Vergonha","Nazaré",39.6024,-9.07412,"Fine food for sharing, nice terrace. A bit pricier, but great quality.","Fijn eten om te delen, mooi terras. Iets duurder, maar topkwaliteit.");
+add("e","fine","Restaurante Tabernassa","Nazaré",39.60035,-9.07308,"Tasty, with a sea view. Book ahead.","Lekker, met zeezicht. Reserveren nodig.");
+add("e","fine","Foco","Leiria",39.72767,-8.8093,"Top — run by a young Brazilian couple.","Top — van een jong Braziliaans koppel.");
+add("e","fine","Økazu Sushi","Alcobaça",39.54844,-8.98197,"Hip sushi bar.","Hippe sushibar.");
+add("e","fine","Cartel 71 Taqueria","Ferrel",39.36724,-9.32369,"Tacos and tequila, near the Baleal surf.","Taco's en tequila, vlak bij de surf van Baleal.");
+add("e","fine","Royal Indian","São Martinho do Porto",39.5116,-9.14085,"Indian restaurant in the village.","Indisch restaurant in het dorp.");
+add("e","fine","Chafarica","Nazaré",39.59698,-9.07125,"Tapas bar.","Tapasbar.");
+add("e","pizza","Pizzaria Portobello","São Martinho do Porto",39.51245,-9.13912,"No reservations: be at the door at 19:00. Friendly, funny owner.","Geen reservatie: om 19 u aan de deur staan. Vriendelijke, grappige eigenaar.");
+add("e","pizza","Bontà Bistro Italiano","Nazaré",39.60127,-9.06897,"Italian bistro. Book ahead.","Italiaanse bistro. Reserveren nodig.");
+add("e","pizza","PANEÒLIO Pizza Bar","Caldas da Rainha",39.41021,-9.14553,"Tasty Italian with a modern twist — a bit fruity, a bit truffle. Book ahead.","Lekker Italiaans met een moderne twist — wat fruitig, wat truffel. Reserveren nodig.");
+add("e","pizza","Cocos Beach Club","Foz do Arelho",39.43329,-9.22757,"Now Italian: Italian products and pizzas by the beach.","Nu Italiaans: Italiaanse producten en pizza's aan het strand.");
+add("e","sweet","Pastelaria Rebelo","Alfeizerão",39.49959,-9.07688,"Our bakery.","Dé bakker.");
+add("e","sweet","Atelier do Doce","Alfeizerão",39.48988,-9.07855,"Bolas and pastéis.","Bolas en pastéis.");
+add("e","drink","Oxalá","Nazaré",39.6027,-9.07367,"Bar. Supposedly very good — still on our to-try list.","Bar. Blijkbaar heel goed — staat nog op onze lijst.");
+add("e","drink","Cervejaria O Litro","Caldas da Rainha",39.41219,-9.14625,"Draught beer.","Getapte pintjes.");
+add("e","drink","Salt Water Cafe","Pataias",39.70278,-9.0496,"Café by the Paredes beaches.","Café bij de stranden van Paredes.");
+add("e","drink","Storytellers Palace","São Martinho do Porto",39.51218,-9.13549,"Top location, higher end. Come for the view.","Toplocatie, wat chiquer. Kom vooral voor het zicht.");
+add("e","market","Praça da Fruta","Caldas da Rainha",null,null,"Every single day since the 15th century: fruit, vegetables, herbs and flowers from the growers, fish in the covered hall behind.","Elke dag sinds de 15de eeuw: fruit, groenten, kruiden en bloemen van de kwekers, vis in de overdekte hal erachter.",{q:"Praça da Fruta Caldas da Rainha"});
+add("e","market","Mercado Municipal da Nazaré","Nazaré",null,null,"Fish that came off the boats that morning: sardines, sea bass, octopus, goose barnacles.","Vis van de boten van die ochtend: sardines, zeebaars, octopus, eendenmossels.",{q:"Mercado Municipal Nazaré"});
+add("e","market","Pataias market","Pataias",null,null,"Sunday morning only — where the region does its weekly shop. Worth it for the atmosphere alone.","Enkel zondagochtend — hier doet de streek zijn wekelijkse boodschappen. De sfeer alleen al is het waard.",{nameNl:"Markt van Pataias",q:"Mercado Pataias"});
+add("e","market","São Martinho do Porto stall","São Martinho do Porto",null,null,"Daily stall for fruit, veg and fish — when you just need something for tonight.","Dagelijks kraam met fruit, groenten en vis — als je gewoon iets voor vanavond nodig hebt.",{nameNl:"Kraam in São Martinho do Porto",q:"mercado São Martinho do Porto"});
+
+const rad=x=>x*Math.PI/180;
+const dist=(a,b)=>{const dLa=rad(b[0]-a[0]),dLo=rad(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLo/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+P.forEach(p=>{p.km=p.lat!=null?dist(CONFIG.home,[p.lat,p.lng]):null});
+const byKm=(a,b)=>(a.km??999)-(b.km??999);
+const nm=p=>(L==="nl"&&p.nameNl)||p.name;
+const ic=(id,cls="ico")=>`<svg class="${cls}"><use href="#${id}"/></svg>`;
+
+function card(p,o={}){
+  const meta=[p.town,p.km!=null?`${p.km<1?"<1":Math.round(p.km)} ${t("km")}`:""].filter(Boolean).join(" · ");
+  const q=encodeURIComponent(p.q||(p.name+(p.town?", "+p.town:"")));
+  let a="";
+  if(p.lat!=null)a+=`<a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">${ic("i-route")}${esc(t("route"))}</a>`;
+  if(p.lat!=null||p.q)a+=`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}">${ic("i-map")}${esc(t("maps"))}</a>`;
+  if(p.url)a+=`<a class="btn" href="${esc(p.url)}">${ic("i-ext")}${esc(p.urlL||t("web"))}</a>`;
+  if(p.url2)a+=`<a class="btn" href="${esc(p.url2)}">${ic("i-ext")}${esc(p.url2L)}</a>`;
+  if(p.tel)a+=`<a class="btn" href="tel:${esc(p.tel)}">${ic("i-phone")}${esc(p.telL)}</a>`;
+  if(o.toBeach)a+=`<button class="btn" data-beach="${p.id}">${ic("i-arrow")}${esc(t("toBeach"))}</button>`;
+  const tags=(p.tags||[]).map(x=>`<span class="tag">${esc(t(x))}</span>`).join("");
+  return `<article class="pc"${o.anchor?` id="c-${p.id}"`:""}>${p.img?`<img class="cimg" src="img/${p.img}" alt="" loading="lazy">`:""}<h3><span class="dot d-${p.cat}"></span>${esc(nm(p))}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:""}<p>${esc(p[L]||p.en)}</p>${tags?`<div class="tags">${tags}</div>`:""}${a?`<div class="acts">${a}</div>`:""}</article>`;
+}
+function chips(el,keys,cur,cb){
+  el.innerHTML=keys.map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cur}">${esc(t(k))}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest(".chip");if(b)cb(b.dataset.c)};
+}
+const inList=(p,cat,sub)=>(p.cat===cat&&p.sub===sub)||(p.also||[]).includes(cat+":"+sub);
+const listOr=arr=>arr.length?arr.join(""):`<p class="empty">${esc(t("none"))}</p>`;
+
+/* ===== Home ===== */
+function renderHome(){
+  $("#askq").placeholder=t("askPh");
+  $("#qchips").innerHTML=QA.map(([k],i)=>`<button class="chip" data-q="${i}">${esc(t(k))}</button>`).join("");ask();
+}
+/* ===== House ===== */
+const ROOMS={
+living:{en:["Living room","The full width faces the ocean — you see the bay from the sofa, the window bench, anywhere you sit. Huge sofa, cushions and blankets, large TV with streaming and HDMI, Bluetooth speakers, air conditioning and heating."],nl:["Living","De volle breedte kijkt uit op de oceaan — je ziet de baai vanuit de zetel, de vensterbank, overal. Grote zetel, kussens en dekens, groot tv-scherm met streaming en HDMI, bluetoothspeakers, airco en verwarming."]},
+kitchen:{en:["Kitchen","Induction hob, oven, dishwasher, full-size fridge-freezer, wine chiller, kettle and Nespresso — and anything else you'd need. The stairs come up right here."],nl:["Keuken","Inductiekookplaat, oven, vaatwas, grote koel-vriescombinatie, wijnkoeler, waterkoker en Nespresso — en alles wat je verder nodig hebt. De trap komt hier uit."]},
+dining:{en:["Dining","Indoor table for 10, facing the sunset. The terrace is one step away."],nl:["Eettafel","Binnentafel voor 10, met zicht op de zonsondergang. Het terras is één stap verder."]},
+terrace:{img:"terrace.jpg",en:["Terrace · 30 m²","Oceanfront terrace with an outdoor table for 8 — the sunset spot."],nl:["Terras · 30 m²","Terras aan de oceaankant met buitentafel voor 8 — dé plek voor de zonsondergang."]},
+bed:{en:["Bedroom (4×)","Two hotel-quality box-spring beds per room: apart as singles or together as a double — tell us before you arrive. Own air conditioning and heating, shutters and curtains, dimmable LED light, room for an open suitcase. Two rooms look over the ocean, two over the pool."],nl:["Slaapkamer (4×)","Twee boxsprings van hotelkwaliteit per kamer: apart als eenpersoonsbedden of samen als tweepersoonsbed — laat het ons weten voor je aankomt. Eigen airco en verwarming, luiken en gordijnen, dimbare ledverlichting, plaats voor een open koffer. Twee kamers kijken uit op de oceaan, twee op het zwembad."]},
+bath:{en:["Bathroom","Fresh towels are waiting when you arrive."],nl:["Badkamer","Verse handdoeken liggen klaar bij aankomst."]},
+hall:{en:["Hall & stairs","Bedrooms down here stay cool all day; the stairs take you up to the living, kitchen and terrace."],nl:["Hal & trap","De slaapkamers beneden blijven de hele dag koel; de trap brengt je naar living, keuken en terras."]},
+ruina:{img:"ruina.jpg",en:["Ruina · 50 m²","A 300-year-old stone farm building, now the best room in the house: ocean and pool view, full-width opening to the courtyard, fireplace, kitchenette, second fridge and dishwasher, heating and air conditioning. For yoga, long dinners or just hanging out."],nl:["Ruina · 50 m²","Een 300 jaar oude stenen hoeve, nu de beste kamer van het huis: zicht op oceaan en zwembad, volledig open naar de binnenkoer, open haard, kitchenette, tweede koelkast en vaatwas, verwarming en airco. Voor yoga, lange diners of gewoon chillen."]}};
+const OUT=[
+{en:["Garden · 1,000 m²","Terraces facing the sun all day long, with that view over the Atlantic."],nl:["Tuin · 1.000 m²","Terrassen die de hele dag zon vangen, met dat zicht op de Atlantische Oceaan."]},
+{img:"house.jpg",en:["Courtyard & heated pool","The ruina opens onto a cosy courtyard with a large private pool, sheltered from the Atlantic wind. Pool heating is included in high season."],nl:["Binnenkoer & verwarmd zwembad","De ruina opent naar een gezellige binnenkoer met een groot privézwembad, beschut tegen de oceaanwind. Verwarming inbegrepen in het hoogseizoen."]},
+{en:["Included","Unlimited Wi-Fi, fresh bed linen and towels, air conditioning and heating in every room."],nl:["Inbegrepen","Onbeperkte wifi, vers beddengoed en handdoeken, airco en verwarming in elke kamer."]}];
+let hTab="up",room="living";
+function renderHouse(){
+  chips($("#hchips"),["up","down","out"],hTab,k=>{hTab=k;room=k==="up"?"living":"ruina";renderHouse()});
+  $("#plan-up").hidden=hTab!=="up";$("#plan-down").hidden=hTab!=="down";
+  $("#plannote").hidden=$("#roominfo").hidden=hTab==="out";$("#outlist").hidden=hTab!=="out";
+  $$(".rm").forEach(r=>r.classList.toggle("on",r.dataset.r===room));
+  const R0=ROOMS[room],r=R0[L];$("#roominfo").innerHTML=`${R0.img?`<img class="cimg" src="img/${R0.img}" alt="">`:""}<h3>${esc(r[0])}</h3><p>${esc(r[1])}</p>`;
+  let w="";if(CONFIG.wifi.name)w=`<div class="pc"><h3>${esc(t("wifi"))}</h3><p>${esc(t("net"))}: <b>${esc(CONFIG.wifi.name)}</b><br>${esc(t("pw"))}: <b>${esc(CONFIG.wifi.pass)}</b></p><div class="acts"><button class="btn" data-copy="${esc(CONFIG.wifi.pass)}">${ic("i-copy")}${esc(t("copy"))}</button></div></div>`;
+  $("#outlist").innerHTML=OUT.map(o=>`<div class="pc">${o.img?`<img class="cimg" src="img/${o.img}" alt="">`:""}<h3>${esc(o[L][0])}</h3><p>${esc(o[L][1])}</p></div>`).join("")+w;
+}
+function pickRoom(el){room=el.dataset.r;renderHouse()}
+$$(".rm").forEach(r=>{r.addEventListener("click",()=>pickRoom(r));r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickRoom(r)}})});
+/* ===== Beaches ===== */
+let bF="all";
+function renderBeaches(){
+  chips($("#bchips"),["all","surf","swim","walk","wing","bars"],bF,k=>{bF=k;renderBeaches()});
+  $("#blist").innerHTML=listOr(P.filter(p=>p.cat==="b"&&(bF==="all"||p.tags.includes(bF))).sort(byKm).map(p=>card(p,{anchor:1})));
+}
+/* ===== Sports ===== */
+let sF="surf";
+function renderSports(){
+  chips($("#schips"),["surf","kite","bike","walk","padel","golf","other"],sF,k=>{sF=k;renderSports()});
+  const grp=(title,arr,o)=>arr.length?`<h2 class="sub">${esc(title)}</h2><div class="list">${arr.map(p=>card(p,o)).join("")}</div>`:"";
+  const beach=tag=>P.filter(p=>p.cat==="b"&&p.tags.includes(tag)).sort(byKm);
+  let h="";
+  if(sF==="surf")h=grp(t("surfSchool"),P.filter(p=>inList(p,"s","surf")))+grp(t("surfBeaches"),beach("surf"),{toBeach:1});
+  else if(sF==="walk")h=grp(t("walk"),P.filter(p=>inList(p,"s","walk")))+grp(t("walkBeaches"),beach("walk"),{toBeach:1});
+  else if(sF==="kite")h=grp(t("kite"),P.filter(p=>inList(p,"s","kite")))+grp(t("wingSpots"),beach("wing"),{toBeach:1});
+  else if(sF==="golf")h=`<div class="ph" style="margin-top:12px"><img src="img/golf.jpg" alt="Golf green above the ocean"></div>`+grp(t("golf"),P.filter(p=>inList(p,"s","golf")));
+  else if(sF==="other")h=grp(t("other"),P.filter(p=>inList(p,"s","other")).sort(byKm));
+  else h=grp(t(sF),P.filter(p=>inList(p,"s",sF)).sort(byKm));
+  $("#slist").innerHTML=h;
+}
+/* ===== Eat ===== */
+let eF="all",eQ="";
+function renderEat(){
+  chips($("#echips"),["all","near","local","sea","fine","pizza","sweet","drink","market"],eF,k=>{eF=k;renderEat()});
+  $("#esrch").placeholder=t("search");
+  const q=eQ.trim().toLowerCase();
+  const arr=P.filter(p=>p.cat==="e"&&(eF==="all"||(eF==="near"?p.km!=null&&p.km<8:p.sub===eF))&&(!q||[p.name,p.town,p.en,p.nl].join(" ").toLowerCase().includes(q))).sort(byKm);
+  $("#elist").innerHTML=listOr(arr.map(p=>card(p)));
+}
+$("#esrch").addEventListener("input",e=>{eQ=e.target.value;renderEat()});
+/* ===== Fun ===== */
+let fF="all";
+function renderFun(){
+  chips($("#fchips"),["all","trips","action"],fF,k=>{fF=k;renderFun()});
+  $("#flist").innerHTML=listOr(P.filter(p=>p.cat==="f"&&(fF==="all"||p.sub===fF)).sort(byKm).map(p=>card(p)));
+}
+/* ===== Ask ===== */
+const QA=[["qSurf","sports",()=>{sF="surf"}],["qPizza","eat",()=>{eF="pizza"}],["qKids","fun",()=>{fF="action"}],["qRain","fun",()=>{fF="trips"}],["qPadel","sports",()=>{sF="padel"}],["qRoom","house",()=>{hTab="down";room="bed"}]];
+const RENDER={sports:()=>renderSports(),eat:()=>renderEat(),fun:()=>renderFun(),house:()=>renderHouse()};
+$("#qchips").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const q=QA[b.dataset.q];q[2]();RENDER[q[1]]();location.hash=q[1]});
+const STOP=new Set("the a an to we can where is are for in of do what how our us and or today tonight any some there here with near best good me my i you de het een waar kunnen is zijn voor van wat hoe en vandaag vanavond iets er hier met dicht beste goed om te mijn ik jullie".split(" "));
+const lab=k=>[UI.en[k],UI.nl[k],k].filter(Boolean).join(" ");
+const HAY=P.map(p=>[p.name,p.nameNl,p.town,p.en,p.nl,lab(p.sub),lab(p.cat),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase());
+const RHAY=Object.entries(ROOMS).map(([k,r])=>[k,(k+" "+r.en.join(" ")+" "+r.nl.join(" ")).toLowerCase()]);
+function ask(){
+  const w=$("#askq").value.toLowerCase().replace(/[?!.,;:]/g," ").split(/\s+/).filter(x=>x.length>1&&!STOP.has(x));
+  const out=$("#askres");if(!w.length){out.innerHTML="";return}
+  const hit=(s,x)=>s.includes(x)||(x.length>4&&s.includes(x.slice(0,-1)));
+  const sc=P.map((p,i)=>({p,s:w.reduce((a,x)=>a+(hit(HAY[i],x)?(p.name.toLowerCase().includes(x)?3:1):0),0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s||byKm(a.p,b.p)).slice(0,8);
+  const rooms=RHAY.filter(([k,s])=>w.some(x=>hit(s,x))).slice(0,2).map(([k])=>`<article class="pc"><h3><span class="dot" style="background:var(--acc)"></span>${esc(ROOMS[k][L][0])}</h3><p>${esc(ROOMS[k][L][1])}</p><div class="acts"><button class="btn" data-room="${k}">${ic("i-plan")}${esc(t("tHouse"))}</button></div></article>`);
+  out.innerHTML=(rooms.join("")+sc.map(o=>card(o.p)).join(""))||`<p class="empty">${esc(t("askNone"))} <a href="#contact">${esc(t("ctaC"))}</a></p>`;
+}
+$("#askq").addEventListener("input",ask);
+$("#askf").addEventListener("submit",e=>{e.preventDefault();ask();$("#askq").blur();$("#askres").scrollIntoView({behavior:"smooth",block:"nearest"})});
+/* ===== Map ===== */
+const svg=$("#map"),X=lng=>(lng+9.55)/0.80*800,Y=lat=>(39.75-lat)/0.51*660;
+const COAST=[[39.80,-9.005],[39.75,-9.025],[39.70,-9.052],[39.65,-9.068],[39.615,-9.080],[39.606,-9.088],[39.600,-9.076],[39.590,-9.077],[39.570,-9.090],[39.547,-9.113],[39.526,-9.131],[39.515,-9.141],[39.512,-9.147],[39.505,-9.150],[39.480,-9.170],[39.455,-9.200],[39.432,-9.232],[39.421,-9.247],[39.400,-9.285],[39.378,-9.325],[39.374,-9.342],[39.366,-9.352],[39.372,-9.370],[39.368,-9.405],[39.355,-9.412],[39.346,-9.392],[39.335,-9.370],[39.305,-9.345],[39.266,-9.338],[39.20,-9.350]];
+const LAND="M"+X(-8.6)+" "+Y(39.8)+COAST.map(c=>"L"+X(c[1]).toFixed(1)+" "+Y(c[0]).toFixed(1)).join("")+"L"+X(-8.6)+" "+Y(39.2)+"Z";
+const TOWNS=[["Nazaré",39.60,-9.07],["São Martinho",39.512,-9.13],["Foz do Arelho",39.434,-9.22],["Peniche",39.356,-9.38],["Óbidos",39.36,-9.157],["Caldas da Rainha",39.404,-9.137],["Alcobaça",39.548,-8.98],["Batalha",39.66,-8.83],["Leiria",39.744,-8.81],["Berlengas",39.416,-9.515]];
+const PRESETS={all:[400,330,800],nazare:[X(-9.075),Y(39.600),150],smp:[X(-9.12),Y(39.51),220],peniche:[X(-9.35),Y(39.365),220]};
+let vb={x:0,y:0,w:420,h:660},cx=X(-9.12),cy=Y(39.50),mF="all",sel=null,drag=null;
+function setView(c,w){cx=c[0];cy=c[1];vb.w=Math.max(60,Math.min(1100,w));fit()}
+function fit(){const cw=svg.clientWidth||1,ch=svg.clientHeight||1;vb.h=vb.w*ch/cw;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);drawMap()}
+function drawMap(){
+  const k=vb.w/(svg.clientWidth||1);
+  const pts=P.filter(p=>p.lat!=null&&p.lng>-9.6&&p.lng<-8.7&&(mF==="all"||p.cat===mF));
+  const town=TOWNS.map(([n,la,lo])=>`<text x="${X(lo)+8*k}" y="${Y(la)-8*k}" font-size="${13*k}" fill="var(--mute)" font-weight="600" style="paint-order:stroke;stroke:var(--land);stroke-width:${3*k}px">${esc(n)}</text>`).join("");
+  const pins=pts.map(p=>{const on=p.id===sel,r=(on?10:7)*k;return `<g data-i="${p.id}" style="cursor:pointer"><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${18*k}" fill="transparent"/><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${r}" fill="var(--c${p.cat})" stroke="var(--card)" stroke-width="${(on?3:2)*k}"/></g>`}).join("");
+  const hx=X(CONFIG.home[1]),hy=Y(CONFIG.home[0]),s=k;
+  const home=`<g transform="translate(${hx} ${hy}) scale(${s})"><circle r="17" fill="var(--ink)" stroke="var(--card)" stroke-width="3"/><path d="M-9 1L0-8L9 1V9H-9Z" fill="var(--acc)"/></g><text x="${hx+20*k}" y="${hy+5*k}" font-size="${14*k}" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--land);stroke-width:${3*k}px">Boa Vista</text>`;
+  svg.innerHTML=`<rect x="-500" y="-500" width="1900" height="1700" fill="var(--sea)"/><path d="${LAND}" fill="var(--land)" stroke="#9fc6dc" stroke-width="${1.5*k}"/><ellipse cx="${X(-9.205)}" cy="${Y(39.413)}" rx="${X(-9.17)-X(-9.205)}" ry="${Y(39.40)-Y(39.413)}" fill="var(--sea)"/><ellipse cx="${X(-9.137)}" cy="${Y(39.508)}" rx="${X(-9.127)-X(-9.137)}" ry="${Y(39.503)-Y(39.508)}" fill="var(--sea)"/><circle cx="${X(-9.508)}" cy="${Y(39.414)}" r="5" fill="var(--land)"/>${town}${home}${pins}`;
+}
+function renderMap(){
+  chips($("#mchips"),["all","b","s","e","f"],mF,k=>{mF=k;renderMap();drawMap()});
+  $("#legend").innerHTML=["b","s","e","f"].map(c=>`<span><i class="dot d-${c}"></i>${esc(t(c))}</span>`).join("")+`<span><i class="dot" style="background:var(--acc);outline:3px solid var(--ink)"></i>Boa Vista</span>`;
+  const p=P.find(x=>x.id===sel);$("#msel").innerHTML=p?card(p):`<p class="empty">${esc(t("tapPin"))}</p>`;
+}
+svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,cx,cy,m:false};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",e=>{if(!drag)return;const k=vb.w/svg.clientWidth,dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=true;if(drag.m){cx=drag.cx-dx*k;cy=drag.cy-dy*k;fit()}});
+svg.addEventListener("pointerup",e=>{if(drag&&!drag.m){const g=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest("[data-i]")).find(Boolean);if(g){sel=g.dataset.i;drawMap();renderMap();$("#msel").scrollIntoView({block:"nearest",behavior:"smooth"})}}drag=null});
+svg.addEventListener("pointercancel",()=>{drag=null});
+$("#zin").onclick=()=>setView([cx,cy],vb.w*.65);$("#zout").onclick=()=>setView([cx,cy],vb.w/.65);$("#zall").onclick=()=>setView(PRESETS.all,PRESETS.all[2]);
+const mapRO=new ResizeObserver(()=>{if(!$("#v-map").hidden)fit()});mapRO.observe(svg);
+/* ===== Contact ===== */
+function renderContact(){
+  const g=(id,c)=>{let a=`<a class="btn pri" href="mailto:${esc(c.email)}">${ic("i-mail")}${esc(t("mail"))}</a><button class="btn" data-copy="${esc(c.email)}">${ic("i-copy")}${esc(t("copy"))}</button>`;
+    if(c.whatsapp)a+=`<a class="btn" href="https://wa.me/${esc(c.whatsapp)}">${ic("i-chat")}${esc(t("wa"))}</a>`;
+    if(c.phone)a+=`<a class="btn" href="tel:${esc(c.phone)}">${ic("i-phone")}${esc(c.phone)}</a>`;
+    return `<div class="gc"><img class="full" src="img/${id==="gA"?"simon":"kristoff"}.jpg" alt=""><h3>${esc(c.name)}</h3><div class="addr">${esc(c.email)}${c.phone?"<br>"+esc(c.phone):""}</div><div class="acts">${a}</div></div>`};
+  $("#gcs").innerHTML=g("gB",CONFIG.B)+g("gA",CONFIG.A);
+  let w="";if(CONFIG.wifi.name)w=`<div class="info"><h3>${esc(t("wifi"))}</h3><p>${esc(t("net"))}: <b>${esc(CONFIG.wifi.name)}</b> · ${esc(t("pw"))}: <b>${esc(CONFIG.wifi.pass)}</b></p></div>`;
+  $("#cextra").innerHTML=`<div class="info"><div class="acts" style="margin-top:0"><a class="btn" href="${esc(CONFIG.instagram)}">${ic("i-ig")}@boavista_portugal</a><a class="btn" href="${esc(CONFIG.site)}">${ic("i-ext")}boavistaportugal.com</a><a class="btn" href="${esc(CONFIG.mapsList)}">${ic("i-map")}Google Maps</a></div></div>${w}<div class="info"><h3>${esc(t("emerg"))}</h3><div class="big"><a href="tel:112" style="color:inherit;text-decoration:none">112</a></div><p>${esc(t("emergT"))}</p></div><div class="foot"><span class="logo" role="img" aria-label="Boa Vista logo"></span><div>Boa Vista Portugal | Silver Coast - Alfeizerão<br>${esc(CONFIG.A.email)} · ${esc(CONFIG.B.email)}</div></div>`;
+}
+/* ===== Shared ===== */
+let toastT;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),1800)}
+document.addEventListener("click",async e=>{
+  const c=e.target.closest("[data-copy]");if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast(t("copied"))}catch(err){toast(t("copyFail"))}return}
+  const rm=e.target.closest("[data-room]");if(rm){room=rm.dataset.room;hTab=["living","kitchen","dining","terrace"].includes(room)?"up":"down";renderHouse();location.hash="house";return}
+  const b=e.target.closest("[data-beach]");if(b){bF="all";const id=b.dataset.beach;location.hash="beaches";setTimeout(()=>{const el=$("#c-"+id);if(el){el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}},60)}
+});
+function applyLang(){
+  document.documentElement.lang=L;$$("[data-lang]").forEach(b=>b.textContent=L==="en"?"NL":"EN");
+  $$("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
+  renderHome();renderHouse();renderBeaches();renderSports();renderEat();renderFun();renderMap();renderContact();
+  if(!$("#v-map").hidden)drawMap();
+}
+$$("[data-lang]").forEach(b=>b.onclick=()=>{L=L==="en"?"nl":"en";try{localStorage.setItem("bv-lang",L)}catch(e){}applyLang()});
+const VIEWS=["home","menu","house","beaches","sports","eat","fun","map","contact"];
+function show(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
+  $$(".view").forEach(s=>s.hidden=s.id!=="v-"+v);document.body.dataset.v=v;
+  $$(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="beaches")renderBeaches();
+  window.scrollTo(0,0);
+  if(v==="map")requestAnimationFrame(fit);
+}
+addEventListener("hashchange",show);
+applyLang();show();
+}
+</script>
+</body>
+</html>
