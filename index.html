@@ -102,6 +102,8 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .mi{display:flex;align-items:center;gap:16px;min-height:90px;padding:8px 16px 8px 8px;border-radius:20px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
 .mi>img,.mic{width:74px;height:74px;border-radius:15px;object-fit:cover;flex:none}
 .mic{display:grid;place-items:center;background:var(--blue2);color:var(--blue)}.mic .ico{width:34px;height:34px}
+.mduo{position:relative;width:74px;height:74px;flex:none}.mduo img{position:absolute;width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--card);background:var(--card)}.mduo img:first-child{left:0;top:0}.mduo img+img{right:0;bottom:0}
+.mi>img.gm{object-fit:contain;padding:10px;background:#faf7f0}
 .mi .t{flex:1;font:700 clamp(32px,8.6vw,40px)/1 "Oooh Baby",cursive}
 .mi>.ico{color:var(--mute)}
 .mi.g{background:var(--acc);border-color:var(--acc);color:#0f172a}.mi.g .mic{background:rgba(255,255,255,.4);color:#0f172a}.mi.g>.ico{color:#0f172a}
@@ -132,9 +134,9 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <a class="mi" href="#sports"><img src="img/bike.jpg" alt=""><span class="t" data-k="tSport">Sports</span><svg class="ico"><use href="#i-arrow"/></svg></a>
 <a class="mi" href="#eat"><img src="img/fish.jpg" alt="" style="object-position:50% 40%"><span class="t" data-k="tEat">Eat &amp; drink</span><svg class="ico"><use href="#i-arrow"/></svg></a>
 <a class="mi" href="#fun"><img src="img/dinner.jpg" alt=""><span class="t" data-k="tFun">Fun</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-<a class="mi" href="#map"><span class="mic"><svg class="ico"><use href="#i-map"/></svg></span><span class="t" data-k="tMap">Map</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-<a class="mi" href="#contact"><span class="mic"><svg class="ico"><use href="#i-chat"/></svg></span><span class="t" data-k="contT">Contact</span><svg class="ico"><use href="#i-arrow"/></svg></a>
-<a class="mi g" href="https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7"><span class="mic"><svg class="ico"><use href="#i-map"/></svg></span><span class="t">Google Maps</span><svg class="ico"><use href="#i-ext"/></svg></a>
+<a class="mi" href="#map"><img src="img/region.jpg" alt=""><span class="t" data-k="tMap">Map</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi" href="#contact"><span class="mduo"><img src="img/kristoff.jpg" alt=""><img src="img/simon.jpg" alt=""></span><span class="t" data-k="contT">Contact</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+<a class="mi g" href="https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7"><img class="gm" src="img/gmaps.png" alt="Google Maps"><span class="t">Google Maps</span><svg class="ico"><use href="#i-ext"/></svg></a>
 <a class="admlink" href="#beheer">Beheer</a>
 </nav>
 </section>
