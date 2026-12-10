@@ -135,6 +135,7 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <a class="mi" href="#map"><span class="mic"><svg class="ico"><use href="#i-map"/></svg></span><span class="t" data-k="tMap">Map</span><svg class="ico"><use href="#i-arrow"/></svg></a>
 <a class="mi" href="#contact"><span class="mic"><svg class="ico"><use href="#i-chat"/></svg></span><span class="t" data-k="contT">Contact</span><svg class="ico"><use href="#i-arrow"/></svg></a>
 <a class="mi g" href="https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7"><span class="mic"><svg class="ico"><use href="#i-map"/></svg></span><span class="t">Google Maps</span><svg class="ico"><use href="#i-ext"/></svg></a>
+<a class="admlink" href="#beheer">Beheer</a>
 </nav>
 </section>
 
@@ -331,6 +332,26 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <div id="cextra"></div>
 </section>
 
+<!-- ADMIN -->
+<style>
+.adm{display:grid;gap:12px;padding:8px 16px}
+.fld{display:grid;gap:6px}.fld>span{font:700 15px "DM Sans",sans-serif}.fld small{color:var(--mute);font-size:14px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;font:16px "Albert Sans",sans-serif}
+.fld textarea{min-height:96px;resize:vertical}
+[hidden]{display:none!important}
+.fld .cks input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--blue)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.cks{display:flex;flex-wrap:wrap;gap:8px}.cks label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font:600 15px "DM Sans",sans-serif}
+.or{text-align:center;color:var(--mute);font:600 14px "DM Sans",sans-serif}
+.msg{padding:12px 14px;border-radius:14px;background:var(--blue2)}.msg.ok{background:color-mix(in srgb,#3aa76d 18%,var(--card))}.msg.err{background:color-mix(in srgb,#d9472b 16%,var(--card))}
+.added{display:grid;gap:8px}.added .mrow{cursor:default}
+.admlink{display:block;text-align:center;color:var(--mute);font:600 14px "DM Sans",sans-serif;padding:6px}
+</style>
+<section class="view" id="v-beheer" hidden>
+<header class="sh"><img class="av" src="img/kristoff.jpg" alt="Kristoff"><div><h1>Beheer</h1><p class="bub">Voeg een plek toe — ze staat meteen in de app.</p></div></header>
+<div class="adm" id="adm"></div>
+</section>
+
 <!-- TABS -->
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center}
@@ -361,6 +382,8 @@ const CONFIG={
   instagram:"https://www.instagram.com/boavista_portugal/",
   site:"https://www.boavistaportugal.com/",
   home:[39.49767,-9.07994],
+  api:"",    /* Google Apps Script web-app URL (Boa Vista Gids sheet): places load from here, admin adds go here */
+  sheet:"",  /* link to the Google Sheet, shown on the admin page */
   myMaps:""  /* Google My Maps id (the mid=... part of the share link): shows all spots on one Google map */
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -612,7 +635,8 @@ const RENDER={sports:()=>renderSports(),eat:()=>renderEat(),fun:()=>renderFun(),
 $("#qchips").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const q=QA[b.dataset.q];q[2]();RENDER[q[1]]();location.hash=q[1]});
 const STOP=new Set("the a an to we can where is are for in of do what how our us and or today tonight any some there here with near best good me my i you de het een waar kunnen is zijn voor van wat hoe en vandaag vanavond iets er hier met dicht beste goed om te mijn ik jullie".split(" "));
 const lab=k=>[UI.en[k],UI.nl[k],k].filter(Boolean).join(" ");
-const HAY=P.map(p=>[p.name,p.nameNl,p.town,p.en,p.nl,lab(p.sub),lab(p.cat),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase());
+let HAY=[];function reindex(){HAY=P.map(p=>[p.name,p.nameNl,p.town,p.en,p.nl,lab(p.sub),lab(p.cat),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase())}
+reindex();
 const RHAY=Object.entries(ROOMS).map(([k,r])=>[k,(k+" "+r.en.join(" ")+" "+r.nl.join(" ")).toLowerCase()]);
 function ask(){
   const w=$("#askq").value.toLowerCase().replace(/[?!.,;:]/g," ").split(/\s+/).filter(x=>x.length>1&&!STOP.has(x));
@@ -663,7 +687,7 @@ function applyLang(){
   if(!$("#v-map").hidden)loadMap(true);
 }
 $$("[data-lang]").forEach(b=>b.onclick=()=>{L=L==="en"?"nl":"en";try{localStorage.setItem("bv-lang",L)}catch(e){}applyLang()});
-const VIEWS=["home","menu","house","beaches","sports","eat","fun","map","contact"];
+const VIEWS=["home","menu","house","beaches","sports","eat","fun","map","contact","beheer"];
 function show(){
   let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
   $$(".view").forEach(s=>s.hidden=s.id!=="v-"+v);document.body.dataset.v=v;
@@ -671,9 +695,73 @@ function show(){
   if(v==="beaches")renderBeaches();
   window.scrollTo(0,0);
   if(v==="map")loadMap();
+  if(v==="beheer")renderAdmin();
 }
 addEventListener("hashchange",show);
+/* ===== Places from the Google Sheet ===== */
+const CACHE="bv-places-v1";
+function norm(p){
+  const arr=v=>Array.isArray(v)?v:String(v??"").split(",").map(x=>x.trim()).filter(Boolean);
+  const num=v=>v===""||v==null||isNaN(+v)?null:+v;
+  const o=Object.assign({},p,{id:String(p.id||""),cat:String(p.cat||"e"),sub:String(p.sub||""),name:String(p.name||""),town:String(p.town||""),lat:num(p.lat),lng:num(p.lng),tags:arr(p.tags),also:arr(p.also)});
+  o.en=String(p.en||p.nl||"");o.nl=String(p.nl||p.en||"");
+  ["nameNl","url","urlL","url2","url2L","tel","telL","q","img"].forEach(k=>{if(o[k]===""||o[k]==null)delete o[k];else o[k]=String(o[k])});
+  o.km=o.lat!=null&&o.lng!=null?dist(CONFIG.home,[o.lat,o.lng]):null;return o}
+function setPlaces(list){const ok=list.map(norm).filter(x=>x.id&&x.name);if(!ok.length)return;P.length=0;ok.forEach(x=>P.push(x));reindex();applyLang();if(!$("#v-beheer").hidden)renderAdmin()}
+function loadPlaces(){
+  if(!CONFIG.api)return Promise.resolve();
+  return fetch(CONFIG.api+(CONFIG.api.includes("?")?"&":"?")+"t="+Date.now()).then(r=>r.json()).then(d=>{if(d&&d.places&&d.places.length){setPlaces(d.places);try{localStorage.setItem(CACHE,JSON.stringify(d.places))}catch(e){}}}).catch(()=>{});
+}
+/* ===== Beheer (admin) ===== */
+const SUBS={b:[],s:[["surf","Surf"],["kite","Kite & wing"],["bike","Fiets"],["walk","Lopen & wandelen"],["padel","Padel"],["golf","Golf"],["other","Andere"]],e:[["local","Portugees"],["sea","Vis & zeevruchten"],["fine","Fijn & wereld"],["pizza","Pizza & Italiaans"],["sweet","Bakker"],["drink","Drinken"],["market","Markten"]],f:[["trips","Uitstappen"],["action","Actie & kids"]]};
+const BTAGS=[["surf","Surf"],["swim","Zwemmen & kids"],["walk","Wandelen"],["wing","Wing & SUP"],["bars","Strandbars"]];
+let admMsg="";
+function getPin(){try{return localStorage.getItem("bv-pin")||""}catch(e){return""}}
+function renderAdmin(){
+  const el=$("#adm");
+  if(!CONFIG.api){el.innerHTML=`<div class="msg">De koppeling met de Google Sheet is nog niet ingesteld. Zodra het Apps Script-adres in de app staat, kan je hier plekken toevoegen.</div>`;return}
+  const mine=P.filter(p=>p.id.startsWith("u")).sort((a,b)=>b.id.localeCompare(a.id)).slice(0,15);
+  el.innerHTML=`<form id="admf" class="adm" style="padding:0">
+<label class="fld"><span>Pincode</span><input id="a-pin" type="password" inputmode="numeric" autocomplete="off" value="${esc(getPin())}"></label>
+<label class="fld"><span>Google Maps-link</span><input id="a-link" type="url" placeholder="https://maps.app.goo.gl/…"><small>In Google Maps: tik op de plek → Delen → Link kopiëren. Naam, ligging en dorp vul ik dan zelf in.</small></label>
+<div class="or">of</div>
+<div class="row2"><label class="fld"><span>Naam</span><input id="a-name"></label><label class="fld"><span>Dorp</span><input id="a-town"></label></div>
+<div class="row2"><label class="fld"><span>Categorie</span><select id="a-cat"><option value="e">Eten &amp; drinken</option><option value="b">Strand</option><option value="s">Sport</option><option value="f">Fun</option></select></label><label class="fld" id="a-subw"><span>Soort</span><select id="a-sub"></select></label></div>
+<div class="fld" id="a-tagw" hidden><span>Geschikt voor</span><div class="cks">${BTAGS.map(([k,n])=>`<label><input type="checkbox" value="${k}">${n}</label>`).join("")}</div></div>
+<label class="fld"><span>Tip (Nederlands)</span><textarea id="a-nl" placeholder="Wat maakt het de moeite? Wat moet je weten?"></textarea></label>
+<label class="fld"><span>Tip (English)</span><textarea id="a-en" placeholder="Leeg laten = automatisch vertaald"></textarea></label>
+<label class="fld"><span>Website (optioneel)</span><input id="a-url" type="url" placeholder="https://"></label>
+<button class="enter" type="submit" style="border:0;margin:4px 0 0;cursor:pointer">Toevoegen</button>
+</form>
+${admMsg?`<div class="msg ${admMsg.startsWith("✓")?"ok":"err"}">${esc(admMsg)}</div>`:""}
+${mine.length?`<h2 class="sub" style="padding:8px 0 0">Laatst toegevoegd</h2><div class="added">${mine.map(p=>`<div class="mrow"><span class="dot d-${p.cat}"></span><b>${esc(p.name)}</b><small>${esc(p.town)}</small><button class="btn" data-hide="${esc(p.id)}">Verbergen</button></div>`).join("")}</div>`:""}
+${CONFIG.sheet?`<a class="btn" href="${esc(CONFIG.sheet)}">${ic("i-ext")}Alles bewerken in de Google Sheet</a>`:""}`;
+  const fillSub=()=>{const c=$("#a-cat").value;$("#a-sub").innerHTML=SUBS[c].map(([k,n])=>`<option value="${k}">${n}</option>`).join("");$("#a-subw").hidden=c==="b";$("#a-tagw").hidden=c!=="b"};
+  $("#a-cat").onchange=fillSub;fillSub();
+  $("#admf").onsubmit=async e=>{
+    e.preventDefault();const pin=$("#a-pin").value.trim();try{localStorage.setItem("bv-pin",pin)}catch(x){}
+    const place={cat:$("#a-cat").value,sub:$("#a-cat").value==="b"?"":$("#a-sub").value,name:$("#a-name").value.trim(),town:$("#a-town").value.trim(),nl:$("#a-nl").value.trim(),en:$("#a-en").value.trim(),url:$("#a-url").value.trim(),tags:$$("#a-tagw input:checked").map(i=>i.value).join(",")};
+    const link=$("#a-link").value.trim();
+    if(!link&&!place.name){admMsg="Geef een Google Maps-link of een naam.";renderAdmin();return}
+    if(!place.nl&&!place.en){admMsg="Schrijf een korte tip.";renderAdmin();return}
+    const btn=$("#admf button[type=submit]");btn.disabled=true;btn.textContent="Bezig…";
+    try{
+      const res=await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"add",pin,link,place})}).then(r=>r.json());
+      if(res.ok){admMsg=`✓ Toegevoegd: ${res.place.name}${res.place.town?" ("+res.place.town+")":""}`;await loadPlaces()}
+      else admMsg=res.error==="pin"?"Verkeerde pincode.":"Niet gelukt: "+(res.error||"onbekende fout");
+    }catch(x){admMsg="Geen verbinding met de Google Sheet. Probeer opnieuw."}
+    renderAdmin();
+  };
+  el.querySelectorAll("[data-hide]").forEach(b=>b.onclick=async()=>{
+    const pin=$("#a-pin").value.trim();b.disabled=true;
+    try{const res=await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"hide",pin,id:b.dataset.hide})}).then(r=>r.json());
+      admMsg=res.ok?"✓ Verborgen. In de Google Sheet kan je hem terugzetten.":(res.error==="pin"?"Verkeerde pincode.":"Niet gelukt.");if(res.ok)await loadPlaces()}
+    catch(x){admMsg="Geen verbinding met de Google Sheet."}
+    renderAdmin()});
+}
+try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONFIG.api){P.length=0;c.map(norm).forEach(x=>P.push(x));reindex()}}catch(e){}
 applyLang();show();
+loadPlaces();
 }
 </script>
 </body>
