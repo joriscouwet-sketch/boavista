@@ -116,7 +116,7 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <div class="sp-top"><span class="logo" role="img" aria-label="Boa Vista logo"></span><small>Silver Coast · Alfeizerão</small></div>
 <div class="sp-art"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers presenting the sign"></div>
 <div class="sp-ask">
-<form class="askf" id="askf" role="search"><input id="askq" type="search" placeholder="Surf today? Pizza tonight? Padel?" aria-label="Ask"><button type="submit" data-k="askBtn">Ask</button></form>
+<form class="askf" id="askf" role="search"><input id="askq" type="search" aria-label="Ask Kristoff &amp; Simon"><button type="submit" data-k="askBtn">Ask</button></form>
 <div class="chips" id="qchips"></div>
 <div class="list" id="askres"></div>
 <a class="enter" href="#menu"><span>Enter</span><svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -564,7 +564,6 @@ const listOr=arr=>arr.length?arr.join(""):`<p class="empty">${esc(t("none"))}</p
 
 /* ===== Home ===== */
 function renderHome(){
-  $("#askq").placeholder=t("askPh");
   $("#qchips").innerHTML=QA.map(([k],i)=>`<button class="chip" data-q="${i}">${esc(t(k))}</button>`).join("");ask();
 }
 /* ===== House ===== */
