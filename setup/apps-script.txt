@@ -1,0 +1,135 @@
+/** @OnlyCurrentDoc */
+/**
+ * Boa Vista Gids — koppeling tussen de app en deze Google Sheet.
+ *
+ * 1. Kies hieronder je eigen pincode (die typ je in de app bij "Beheer").
+ * 2. Bewaar, kies bovenaan de functie "setup" en klik op Uitvoeren (eenmalig).
+ * 3. Implementeren → Nieuwe implementatie → Web-app,
+ *    Uitvoeren als: Ik, Toegang: Iedereen → kopieer de web-app-URL.
+ */
+const PIN = 'kies-hier-je-pincode';
+
+const SHEET = 'Places';
+const SOURCE = 'https://joriscouwet-sketch.github.io/boavista/places.json';
+const COLS = ['id','cat','sub','name','nameNl','town','lat','lng','en','nl','tags','url','urlL','url2','url2L','tel','telL','q','img','also','gmap','hidden','added'];
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActive();
+  return ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
+}
+
+/** Eenmalig: vult de sheet met alle plekken die nu in de app staan. */
+function setup() {
+  const sh = sheet_();
+  const data = JSON.parse(UrlFetchApp.fetch(SOURCE).getContentText());
+  const rows = data.map(p => COLS.map(c => Array.isArray(p[c]) ? p[c].join(',') : (p[c] == null ? '' : String(p[c]))));
+  sh.clear();
+  sh.getRange(1, 1, rows.length + 1, COLS.length).setNumberFormat('@');
+  sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
+  sh.getRange(2, 1, rows.length, COLS.length).setValues(rows);
+  sh.setFrozenRows(1);
+}
+
+/** De app leest hier alle zichtbare plekken. */
+function doGet() {
+  const v = sheet_().getDataRange().getValues();
+  const head = v.shift().map(String);
+  const iName = head.indexOf('name'), iHidden = head.indexOf('hidden');
+  const places = v
+    .filter(r => r[iName] && !isTrue_(r[iHidden]))
+    .map(r => { const o = {}; head.forEach((h, i) => { if (r[i] !== '' && h !== 'hidden' && h !== 'added') o[h] = String(r[i]); }); return o; });
+  return json_({ places });
+}
+
+/** De app schrijft hier nieuwe plekken (met pincode). */
+function doPost(e) {
+  let b;
+  try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad request' }); }
+  const cache = CacheService.getScriptCache();
+  const fails = +(cache.get('fails') || 0);
+  if (fails >= 5) return json_({ ok: false, error: 'locked' });
+  if (String(b.pin || '') !== String(PIN)) { cache.put('fails', String(fails + 1), 900); return json_({ ok: false, error: 'pin' }); }
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    if (b.action === 'add') return json_(add_(b));
+    if (b.action === 'hide') return json_(hide_(b.id));
+    return json_({ ok: false, error: 'unknown action' });
+  } catch (err) {
+    return json_({ ok: false, error: String(err && err.message || err) });
+  } finally { lock.releaseLock(); }
+}
+
+function add_(b) {
+  const p = Object.assign({}, b.place || {});
+  if (b.link) {
+    p.gmap = String(b.link).trim();
+    const r = resolve_(b.link);
+    if (!p.name && r.name) p.name = r.name;
+    if (r.lat != null) { p.lat = r.lat; p.lng = r.lng; }
+  }
+  if ((p.lat == null || p.lat === '') && p.name) {
+    const g = Maps.newGeocoder().setRegion('pt').geocode(p.name + ', ' + (p.town || '') + ', Portugal');
+    if (g.status === 'OK') { const l = g.results[0].geometry.location; p.lat = l.lat; p.lng = l.lng; }
+  }
+  if (!p.name) return { ok: false, error: 'geen naam gevonden — vul de naam in' };
+  if (!p.town && p.lat != null && p.lat !== '') p.town = town_(p.lat, p.lng);
+  if (p.nl && !p.en) p.en = LanguageApp.translate(p.nl, 'nl', 'en');
+  if (p.en && !p.nl) p.nl = LanguageApp.translate(p.en, 'en', 'nl');
+  p.id = 'u' + Date.now();
+  p.added = new Date().toISOString();
+  const sh = sheet_();
+  const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  const row = head.map(h => p[h] == null ? '' : String(p[h]));
+  const r = sh.getLastRow() + 1;
+  sh.getRange(r, 1, 1, head.length).setNumberFormat('@').setValues([row]);
+  return { ok: true, place: { id: p.id, name: p.name, town: p.town || '' } };
+}
+
+function hide_(id) {
+  const sh = sheet_();
+  const v = sh.getDataRange().getValues();
+  const head = v[0].map(String), iId = head.indexOf('id'), iHidden = head.indexOf('hidden');
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][iId]) === String(id)) { sh.getRange(i + 1, iHidden + 1).setValue('TRUE'); return { ok: true }; }
+  }
+  return { ok: false, error: 'niet gevonden' };
+}
+
+/** Haalt naam en ligging uit een (korte) Google Maps-link. */
+function resolve_(url) {
+  let u = String(url).trim(), name = '', lat = null, lng = null;
+  for (let i = 0; i < 6; i++) {
+    let d = u; try { d = decodeURIComponent(u); } catch (err) {}
+    const pl = d.match(/\/maps\/place\/([^\/@?]+)/);
+    if (pl && !name) name = pl[1].replace(/\+/g, ' ').split(',')[0].trim();
+    const precise = d.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+    const at = d.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    const q = d.match(/[?&]q=([^&]+)/);
+    if (precise) { lat = +precise[1]; lng = +precise[2]; }
+    else if (at && lat == null) { lat = +at[1]; lng = +at[2]; }
+    if (q && !name && !/^-?\d/.test(q[1])) name = q[1].replace(/\+/g, ' ').split(',')[0].trim();
+    if (q && lat == null) { const c = q[1].match(/^(-?\d+\.\d+),\s*(-?\d+\.\d+)/); if (c) { lat = +c[1]; lng = +c[2]; } }
+    if (name && precise) break;
+    let res;
+    try { res = UrlFetchApp.fetch(u, { followRedirects: false, muteHttpExceptions: true }); } catch (err) { break; }
+    const h = res.getHeaders(), loc = h['Location'] || h['location'];
+    if (loc) { u = loc; continue; }
+    const m = res.getContentText().match(/https:\/\/www\.google\.[a-z.]+\/maps\/place\/[^"'\\\s<]+/);
+    if (m) { u = m[0]; continue; }
+    break;
+  }
+  return { name, lat, lng };
+}
+
+function town_(lat, lng) {
+  try {
+    const r = Maps.newGeocoder().setLanguage('pt').reverseGeocode(+lat, +lng);
+    const c = r.results[0].address_components;
+    const f = t => c.find(x => x.types.indexOf(t) >= 0);
+    const hit = f('locality') || f('administrative_area_level_3') || f('administrative_area_level_2');
+    return hit ? hit.long_name : '';
+  } catch (err) { return ''; }
+}
+
+function isTrue_(v) { return v === true || String(v).toUpperCase() === 'TRUE' || String(v).toLowerCase() === 'ja'; }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
