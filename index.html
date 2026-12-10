@@ -98,7 +98,7 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .askph{position:absolute;left:18px;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:5px;color:var(--mute);font:500 15px/1.2 "DM Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .askph span{flex:none}
 .askw:focus-within .askph,#askq:not(:placeholder-shown)+.askph{display:none}
-.askf input{flex:1;min-height:52px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
+.askf input{flex:1;min-height:52px;border-radius:25px;border:0;outline:none;-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
 .askf button{min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--acc);color:#0f172a;font:700 17px "DM Sans",sans-serif;cursor:pointer}
 .askf .askbtn{padding:0;background:none;min-height:0;border-radius:0;flex:none;display:grid;place-items:center;width:84px;height:52px}.askbtn img{display:block;height:42px;width:auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.25))}.askbtn:active img{transform:scale(.95)}
 .sp-ask .chips{padding:10px 14px 4px;flex-wrap:wrap}
@@ -790,7 +790,7 @@ try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONF
 applyLang();show();
 loadPlaces();
 /* ===== Auto-update: if a newer version is online, reload it (iPhone home-screen apps keep old copies) ===== */
-const APP_VERSION="2026-12-10.10";
+const APP_VERSION="2026-12-10.11";
 function checkVersion(){
   if(location.protocol!=="https:"||!location.hostname.endsWith("github.io"))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
