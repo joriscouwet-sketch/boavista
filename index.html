@@ -88,11 +88,12 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .sp-ask{position:relative;z-index:2;margin:0 12px 16px;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.3);padding:26px 0 14px}
 .askf{display:flex;gap:8px;padding:0 14px}
 .askw{position:relative;flex:1;display:flex}
-.askph{position:absolute;left:19px;top:50%;transform:translateY(-50%);display:grid;color:var(--mute);font:500 15px/1.25 "DM Sans",sans-serif;pointer-events:none}
+.askph{position:absolute;left:18px;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:5px;color:var(--mute);font:500 13.5px/1.2 "DM Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.askph span{flex:none}
 .askw:focus-within .askph,#askq:not(:placeholder-shown)+.askph{display:none}
-.askf input{flex:1;min-height:58px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
+.askf input{flex:1;min-height:52px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
 .askf button{min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--acc);color:#0f172a;font:700 17px "DM Sans",sans-serif;cursor:pointer}
-.askf .askbtn{padding:0;background:none;min-height:0;border-radius:0;flex:none;display:grid;place-items:center}.askbtn img{display:block;height:52px;width:auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.25))}.askbtn:active img{transform:scale(.95)}
+.askf .askbtn{padding:0;background:none;min-height:0;border-radius:0;flex:none;display:grid;place-items:center;width:84px;height:52px}.askbtn img{display:block;height:42px;width:auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.25))}.askbtn:active img{transform:scale(.95)}
 .sp-ask .chips{padding:10px 14px 4px;flex-wrap:wrap}
 @media(max-width:600px){#qchips{display:grid;grid-template-columns:1fr 1fr}#qchips .chip{padding:6px 10px;line-height:1.2;white-space:normal}#qchips .chip:nth-child(n+3){display:none}}
 #qchips .chip:nth-child(n+5){display:none}#askres{padding:4px 14px 0}#askres:empty{display:none}
@@ -424,7 +425,7 @@ mail:"Mail",wa:"WhatsApp",ig:"Instagram",site:"Website",emerg:"Emergency",emergT
 wifi:"Wi-Fi",net:"Network",pw:"Password",tapPin:"Tap a pin to see the tip.",km:"km from the house"},
 nl:{nHome:"Menu",nHouse:"Huis",nBeach:"Strand",nSport:"Sport",nEat:"Eten",nFun:"Fun",nMap:"Kaart",
 welcome:"Welkom in Boa Vista",hello:"Olá! Wij zijn {A} & {B}. Voel je thuis — en vraag ons gerust alles.",
-gmaps:"Al onze plekken in Google Maps",gmapsS:"Restaurants, surf en activiteiten — één lijst",ctaC:"Contacteer {B} & {A}",askSub:"Olá! Voel je thuis — en vraag ons gerust alles.",askPh1:"Waar kunnen we surfen?",askPh2:"Pizza vanavond?",askPh:"Surfen vandaag? Pizza vanavond? Padel?",askBtn:"Vraag",askNone:"Dat staat nog niet in de app —",qSurf:"Waar kunnen we surfen?",qPizza:"Pizza vanavond?",qKids:"Iets voor de kinderen?",qRain:"Regendag?",qPadel:"Padelterrein?",qRoom:"Onze slaapkamers?",contactS:"Mail, bericht of bel",
+gmaps:"Al onze plekken in Google Maps",gmapsS:"Restaurants, surf en activiteiten — één lijst",ctaC:"Contacteer {B} & {A}",askSub:"Olá! Voel je thuis — en vraag ons gerust alles.",askPh1:"Waar surfen?",askPh2:"Pizza vanavond?",askPh:"Surfen vandaag? Pizza vanavond? Padel?",askBtn:"Vraag",askNone:"Dat staat nog niet in de app —",qSurf:"Waar kunnen we surfen?",qPizza:"Pizza vanavond?",qKids:"Iets voor de kinderen?",qRain:"Regendag?",qPadel:"Padelterrein?",qRoom:"Onze slaapkamers?",contactS:"Mail, bericht of bel",
 tHouse:"Grondplan",tHouseS:"Kamers, keuken, ruina, zwembad",tBeach:"Stranden",tBeachS:"Zwemmen, surfen, wandelen",tSport:"Sport",tSportS:"Surf · fiets · lopen · padel",tEat:"Eten & drinken",tEatS:"Onze favoriete adressen",tFun:"Fun",tFunS:"Uitstappen & actie",tMap:"Kaart",tMapS:"Alle plekken, per kleur",
 tip:"Tip van de dag",
 houseT:"Het huis",houseB:"We hebben het plan omgedraaid: leven boven voor het zicht, slapen beneden voor de koelte.",
@@ -769,7 +770,7 @@ try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONF
 applyLang();show();
 loadPlaces();
 /* ===== Auto-update: if a newer version is online, reload it (iPhone home-screen apps keep old copies) ===== */
-const APP_VERSION="2026-12-10.5";
+const APP_VERSION="2026-12-10.6";
 function checkVersion(){
   if(location.protocol!=="https:"||!location.hostname.endsWith("github.io"))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
