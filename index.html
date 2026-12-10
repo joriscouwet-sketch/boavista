@@ -767,6 +767,17 @@ ${CONFIG.sheet?`<a class="btn" href="${esc(CONFIG.sheet)}">${ic("i-ext")}Alles b
 try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONFIG.api){P.length=0;c.map(norm).forEach(x=>P.push(x));reindex()}}catch(e){}
 applyLang();show();
 loadPlaces();
+/* ===== Auto-update: if a newer version is online, reload it (iPhone home-screen apps keep old copies) ===== */
+const APP_VERSION="2026-12-10.4";
+function checkVersion(){
+  if(location.protocol!=="https:"||!location.hostname.endsWith("github.io"))return;
+  fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+    if(d&&d.v&&d.v!==APP_VERSION){let done="";try{done=sessionStorage.getItem("bv-upd")||""}catch(e){}
+      if(done!==d.v){try{sessionStorage.setItem("bv-upd",d.v)}catch(e){}location.replace(location.pathname+"?v="+encodeURIComponent(d.v)+location.hash)}}
+  }).catch(()=>{});
+}
+checkVersion();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){checkVersion();loadPlaces()}});
 }
 </script>
 </body>
