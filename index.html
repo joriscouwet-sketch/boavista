@@ -546,7 +546,8 @@ function card(p,o={}){
   const q=encodeURIComponent(p.q||(p.name+(p.town?", "+p.town:"")));
   let a="";
   if(p.lat!=null)a+=`<a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">${ic("i-route")}${esc(t("route"))}</a>`;
-  if(p.lat!=null||p.q)a+=`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}">${ic("i-map")}${esc(t("maps"))}</a>`;
+  if(p.gmap)a+=`<a class="btn" href="${esc(p.gmap)}">${ic("i-map")}${esc(t("maps"))}</a>`;
+  else if(p.lat!=null||p.q)a+=`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}">${ic("i-map")}${esc(t("maps"))}</a>`;
   if(p.url)a+=`<a class="btn" href="${esc(p.url)}">${ic("i-ext")}${esc(p.urlL||t("web"))}</a>`;
   if(p.url2)a+=`<a class="btn" href="${esc(p.url2)}">${ic("i-ext")}${esc(p.url2L)}</a>`;
   if(p.tel)a+=`<a class="btn" href="tel:${esc(p.tel)}">${ic("i-phone")}${esc(p.telL)}</a>`;
@@ -705,7 +706,7 @@ function norm(p){
   const num=v=>v===""||v==null||isNaN(+v)?null:+v;
   const o=Object.assign({},p,{id:String(p.id||""),cat:String(p.cat||"e"),sub:String(p.sub||""),name:String(p.name||""),town:String(p.town||""),lat:num(p.lat),lng:num(p.lng),tags:arr(p.tags),also:arr(p.also)});
   o.en=String(p.en||p.nl||"");o.nl=String(p.nl||p.en||"");
-  ["nameNl","url","urlL","url2","url2L","tel","telL","q","img"].forEach(k=>{if(o[k]===""||o[k]==null)delete o[k];else o[k]=String(o[k])});
+  ["nameNl","url","urlL","url2","url2L","tel","telL","q","img","gmap"].forEach(k=>{if(o[k]===""||o[k]==null)delete o[k];else o[k]=String(o[k])});
   o.km=o.lat!=null&&o.lng!=null?dist(CONFIG.home,[o.lat,o.lng]):null;return o}
 function setPlaces(list){const ok=list.map(norm).filter(x=>x.id&&x.name);if(!ok.length)return;P.length=0;ok.forEach(x=>P.push(x));reindex();applyLang();if(!$("#v-beheer").hidden)renderAdmin()}
 function loadPlaces(){
