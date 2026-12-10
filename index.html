@@ -13,7 +13,7 @@
 <title>Boa Vista Portugal | Silver Coast - Alfeizerão</title>
 <meta name="claude:search" content="A mobile guest guide app for a holiday villa on Portugal's Silver Coast. It opens on an ask-the-hosts screen over a sunset panorama, with the two hosts as cartoon butlers, a question box that searches every tip and an Enter button to a stacked menu. Guests browse the house floor plan, beaches, surf and sports spots, restaurants and day trips, see every spot on an illustrated map, and contact the hosts. Like a pocket travel guidebook or villa welcome book, in English and Dutch.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=DM+Sans:wght@500;700&family=Oooh+Baby&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Barlow+Condensed:ital,wght@1,800&family=DM+Sans:wght@500;700&family=Oooh+Baby&display=swap" rel="stylesheet">
 <style>
 /* VOICE: two surfer friends showing you their coast — warm, playful, practical
    IDEA: a pocket azulejo guidebook: cobalt tile bands, hand-lettered tips from the hosts
@@ -89,10 +89,12 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .askf{display:flex;gap:8px;padding:0 14px}
 .askf input{flex:1;min-height:50px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
 .askf button{min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--acc);color:#0f172a;font:700 17px "DM Sans",sans-serif;cursor:pointer}
+.askf .askbtn{padding:0;background:none;min-height:0;border-radius:0;flex:none;display:grid;place-items:center}.askbtn img{display:block;height:52px;width:auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.25))}.askbtn:active img{transform:scale(.95)}
 .sp-ask .chips{padding:10px 14px 4px;flex-wrap:wrap}
 @media(max-width:600px){#qchips{display:grid;grid-template-columns:1fr 1fr}#qchips .chip{padding:6px 10px;line-height:1.2;white-space:normal}#qchips .chip:nth-child(n+3){display:none}}
 #qchips .chip:nth-child(n+5){display:none}#askres{padding:4px 14px 0}#askres:empty{display:none}
-.enter{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 14px 0;min-height:58px;border-radius:29px;background:var(--acc);color:#0f172a;font:700 clamp(32px,8.6vw,40px)/1 "Oooh Baby",cursive;text-decoration:none}
+.enter{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 14px 0;min-height:58px;border-radius:29px;background:var(--acc);color:#fff;font:italic 800 clamp(32px,8.6vw,40px)/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;-webkit-text-stroke:1px #1b1b1b;text-shadow:2px 2px 0 #1b1b1b,3px 3px 0 #1b1b1b;text-decoration:none}
+.enter .ico{stroke-width:3;filter:drop-shadow(2px 2px 0 #1b1b1b)}
 .enter .ico{width:24px;height:24px}
 .cta{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;border-radius:18px;text-decoration:none;background:var(--acc);color:#0f172a;font-weight:700;font-size:17px;line-height:1.2}
 .cta>span{flex:1}.cta .ico{width:28px;height:28px}
@@ -118,7 +120,7 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <div class="sp-top"><span class="logo" role="img" aria-label="Boa Vista logo"></span><small>Silver Coast · Alfeizerão</small></div>
 <div class="sp-art"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers presenting the sign"></div>
 <div class="sp-ask">
-<form class="askf" id="askf" role="search"><input id="askq" type="search" aria-label="Ask Kristoff &amp; Simon"><button type="submit" data-k="askBtn">Ask</button></form>
+<form class="askf" id="askf" role="search"><input id="askq" type="search" aria-label="Ask Kristoff &amp; Simon"><button type="submit" class="askbtn" aria-label="Ask"><img src="img/ask-btn.png" alt="Ask"></button></form>
 <div class="chips" id="qchips"></div>
 <div class="list" id="askres"></div>
 <a class="enter" href="#menu"><span>Enter</span><svg class="ico"><use href="#i-arrow"/></svg></a>
