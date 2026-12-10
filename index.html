@@ -79,12 +79,12 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .splash .pano{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 55%}
 .splash .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.72) 0%,rgba(15,23,42,.12) 30%,rgba(15,23,42,0) 52%,rgba(15,23,42,.5) 100%)}
 .sp-lang{position:absolute;top:12px;right:12px;z-index:3;color:#fff;border-color:#fff;background:rgba(15,23,42,.25)}
-.sp-top{position:relative;flex:1;display:grid;justify-items:center;align-content:center;gap:4px;padding:58px 16px 10px;color:#fff;text-align:center}
+.sp-top{position:relative;flex:1;display:grid;justify-items:center;align-content:center;gap:4px;padding:28px 16px 28px;color:#fff;text-align:center}
 .sp-top .logo{width:clamp(180px,50vw,250px);height:clamp(127px,35vw,176px);background:var(--acc);filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .sp-top b{font:700 clamp(38px,10vw,52px)/1 "Oooh Baby",cursive;text-shadow:0 2px 10px rgba(0,0,0,.45)}
 .sp-top small{font:600 14px "DM Sans",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .sp-art{position:relative;z-index:3;pointer-events:none;margin-bottom:-24px;padding:0 8px;display:flex;justify-content:center}
-.sp-art img{display:block;width:min(100%,720px,calc((100svh - 470px)*1.229));min-width:min(100%,300px);height:auto;aspect-ratio:922/750;filter:drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1px #f6f2e9) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.sp-art img{display:block;width:min(100%,720px,calc((100svh - 470px)*1.4826));min-width:min(100%,300px);height:auto;aspect-ratio:1232/831;filter:drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1px #f6f2e9) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .sp-ask{position:relative;z-index:2;margin:0 12px 16px;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.3);padding:26px 0 14px}
 .askf{display:flex;gap:8px;padding:0 14px}
 .askf input{flex:1;min-height:50px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
@@ -114,7 +114,7 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <div class="shade"></div>
 <button class="lang sp-lang" data-lang aria-label="Language">NL</button>
 <div class="sp-top"><span class="logo" role="img" aria-label="Boa Vista logo"></span><small>Silver Coast · Alfeizerão</small></div>
-<div class="sp-art"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers"></div>
+<div class="sp-art"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — Kristoff presents the sign, Simon stands beside him"></div>
 <div class="sp-ask">
 <form class="askf" id="askf" role="search"><input id="askq" type="search" placeholder="Surf today? Pizza tonight? Padel?" aria-label="Ask"><button type="submit" data-k="askBtn">Ask</button></form>
 <div class="chips" id="qchips"></div>
