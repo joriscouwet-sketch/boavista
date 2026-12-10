@@ -748,7 +748,7 @@ ${CONFIG.sheet?`<a class="btn" href="${esc(CONFIG.sheet)}">${ic("i-ext")}Alles b
     try{
       const res=await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"add",pin,link,place})}).then(r=>r.json());
       if(res.ok){admMsg=`✓ Toegevoegd: ${res.place.name}${res.place.town?" ("+res.place.town+")":""}`;await loadPlaces()}
-      else admMsg=res.error==="pin"?"Verkeerde pincode.":"Niet gelukt: "+(res.error||"onbekende fout");
+      else admMsg=res.error==="pin"?"Verkeerde pincode.":res.error==="locked"?"Te veel foute pincodes. Probeer over 15 minuten opnieuw.":"Niet gelukt: "+(res.error||"onbekende fout");
     }catch(x){admMsg="Geen verbinding met de Google Sheet. Probeer opnieuw."}
     renderAdmin();
   };
