@@ -641,13 +641,14 @@ const STOP=new Set("the a an to we can where is are for in of do what how our us
 const lab=k=>[UI.en[k],UI.nl[k],k].filter(Boolean).join(" ");
 let HAY=[];function reindex(){HAY=P.map(p=>[p.name,p.nameNl,p.town,p.en,p.nl,lab(p.sub),lab(p.cat),(p.tags||[]).map(lab).join(" ")].join(" ").toLowerCase())}
 reindex();
-const RHAY=Object.entries(ROOMS).map(([k,r])=>[k,(k+" "+r.en.join(" ")+" "+r.nl.join(" ")).toLowerCase()]);
+const HOUSE=Object.entries(ROOMS).map(([k,r])=>({k,r})).concat(OUT.map((o,i)=>({k:"out"+i,r:o})));
+const RHAY=HOUSE.map(h=>[h,(h.k+" "+h.r.en.join(" ")+" "+h.r.nl.join(" ")).toLowerCase()]);
 function ask(){
-  const w=$("#askq").value.toLowerCase().replace(/[?!.,;:]/g," ").split(/\s+/).filter(x=>x.length>1&&!STOP.has(x));
+  const w=$("#askq").value.toLowerCase().replace(/[?!.,;:]/g," ").split(/\s+/).map(x=>x.replace(/['’]s$/,"").replace(/['’]/g,"")).filter(x=>x.length>1&&!STOP.has(x));
   const out=$("#askres");if(!w.length){out.innerHTML="";return}
   const hit=(s,x)=>s.includes(x)||(x.length>4&&s.includes(x.slice(0,-1)));
   const sc=P.map((p,i)=>({p,s:w.reduce((a,x)=>a+(hit(HAY[i],x)?(p.name.toLowerCase().includes(x)?3:1):0),0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s||byKm(a.p,b.p)).slice(0,8);
-  const rooms=RHAY.filter(([k,s])=>w.some(x=>hit(s,x))).slice(0,2).map(([k])=>`<article class="pc"><h3><span class="dot" style="background:var(--acc)"></span>${esc(ROOMS[k][L][0])}</h3><p>${esc(ROOMS[k][L][1])}</p><div class="acts"><button class="btn" data-room="${k}">${ic("i-plan")}${esc(t("tHouse"))}</button></div></article>`);
+  const rooms=RHAY.map(([h,s])=>[h,w.reduce((n,x)=>n+(hit(s,x)?((h.r.en[0]+" "+h.r.nl[0]).toLowerCase().includes(x)?3:1):0),0)]).filter(([h,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([h])=>`<article class="pc"><h3><span class="dot" style="background:var(--acc)"></span>${esc(h.r[L][0])}</h3><p>${esc(h.r[L][1])}</p><div class="acts"><button class="btn" data-room="${h.k}">${ic("i-plan")}${esc(t("tHouse"))}</button></div></article>`);
   out.innerHTML=(rooms.join("")+sc.map(o=>card(o.p)).join(""))||`<p class="empty">${esc(t("askNone"))} <a href="#contact">${esc(t("ctaC"))}</a></p>`;
 }
 $("#askq").addEventListener("input",ask);
@@ -681,7 +682,7 @@ function renderContact(){
 let toastT;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",async e=>{
   const c=e.target.closest("[data-copy]");if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast(t("copied"))}catch(err){toast(t("copyFail"))}return}
-  const rm=e.target.closest("[data-room]");if(rm){room=rm.dataset.room;hTab=["living","kitchen","dining","terrace"].includes(room)?"up":"down";renderHouse();location.hash="house";return}
+  const rm=e.target.closest("[data-room]");if(rm){const k=rm.dataset.room;if(k.startsWith("out"))hTab="out";else{room=k;hTab=["living","kitchen","dining","terrace"].includes(k)?"up":"down"}renderHouse();location.hash="house";return}
   const b=e.target.closest("[data-beach]");if(b){bF="all";const id=b.dataset.beach;location.hash="beaches";setTimeout(()=>{const el=$("#c-"+id);if(el){el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}},60)}
 });
 function applyLang(){
