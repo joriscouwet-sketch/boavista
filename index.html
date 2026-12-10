@@ -79,7 +79,8 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .splash .pano{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 55%}
 .splash .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.72) 0%,rgba(15,23,42,.12) 30%,rgba(15,23,42,0) 52%,rgba(15,23,42,.5) 100%)}
 .sp-lang{position:absolute;top:12px;right:12px;z-index:3;color:#fff;border-color:#fff;background:rgba(15,23,42,.25)}
-.sp-top{position:relative;flex:1;display:grid;justify-items:center;align-content:center;gap:4px;padding:28px 16px 28px;color:#fff;text-align:center}
+.sp-top{position:relative;flex:1;display:grid;justify-items:center;align-content:end;gap:4px;padding:54px 16px 14px;color:#fff;text-align:center}
+.sp-gap{flex:1;min-height:24px;max-height:72px}
 .sp-top .logo{width:clamp(180px,50vw,250px);height:clamp(127px,35vw,176px);background:var(--acc);filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .sp-top b{font:700 clamp(38px,10vw,52px)/1 "Oooh Baby",cursive;text-shadow:0 2px 10px rgba(0,0,0,.45)}
 .sp-top small{font:600 14px "DM Sans",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -132,6 +133,7 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 <form class="askf" id="askf" role="search"><span class="askw"><input id="askq" type="search" placeholder=" " enterkeyhint="search" aria-label="Ask Kristoff &amp; Simon"><label for="askq" class="askph"><span data-k="askPh1">Where can we surf?</span><span data-k="askPh2">Pizza tonight?</span></label></span></form>
 </div>
 <div class="sp-art"><span class="artbox"><img src="img/ask.webp" alt="Ask Kristoff &amp; Simon — the two hosts as cartoon butlers presenting the sign"><button type="submit" form="askf" class="askhit" aria-label="Ask"></button></span></div>
+<div class="sp-gap"></div>
 <a class="enteroval" href="#menu">Enter</a>
 </div>
 </section>
@@ -153,7 +155,7 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 
 <!-- SHARED: section header, chips, cards -->
 <style>
-.sh{background:var(--tile) 0 0/24px 24px repeat-x;padding:40px 16px 6px;display:flex;gap:12px;align-items:flex-start}
+.sh{padding:18px 16px 6px;display:flex;gap:12px;align-items:flex-start}
 .sh .av{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;background:var(--card);border:2px solid var(--line)}
 .sh h1{font-size:clamp(44px,11vw,60px);margin-top:2px}
 .bub{position:relative;margin:8px 0 0;background:var(--blue2);border-radius:16px;padding:8px 14px;font:700 25px/1.08 "Oooh Baby",cursive;color:var(--ink)}
@@ -788,7 +790,7 @@ try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONF
 applyLang();show();
 loadPlaces();
 /* ===== Auto-update: if a newer version is online, reload it (iPhone home-screen apps keep old copies) ===== */
-const APP_VERSION="2026-12-10.9";
+const APP_VERSION="2026-12-10.10";
 function checkVersion(){
   if(location.protocol!=="https:"||!location.hostname.endsWith("github.io"))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
