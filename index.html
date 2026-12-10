@@ -92,13 +92,15 @@ a{color:var(--blue)}button{font:inherit;color:inherit}
 .enteroval{position:relative;z-index:3;display:grid;place-items:center;width:196px;height:74px;margin:10px auto 22px;border-radius:50%;background:var(--acc);border:3px solid #f6f2e9;box-shadow:0 8px 18px rgba(0,0,0,.35);transform:rotate(-6deg);color:#fff;font:italic 800 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;-webkit-text-stroke:1px #1b1b1b;text-shadow:2px 2px 0 #1b1b1b,3px 3px 0 #1b1b1b;text-decoration:none}
 .enteroval:active{transform:rotate(-6deg) scale(.96)}
 .sp-art img{display:block;width:min(100%,720px,calc((100svh - 500px)*1.229));min-width:min(100%,300px);height:auto;aspect-ratio:922/750;filter:drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1.6px #f6f2e9) drop-shadow(0 0 1px #f6f2e9) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.sp-ask{position:relative;z-index:2;margin:0 12px 6px;background:var(--card);border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.3);padding:10px 0}
+.sp-ask{position:relative;z-index:2;margin:0 12px 8px;padding:0}
+.sp-ask .askf{padding:0}
 .askf{display:flex;gap:8px;padding:0 14px}
 .askw{position:relative;flex:1;display:flex}
 .askph{position:absolute;left:18px;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:5px;color:var(--mute);font:500 15px/1.2 "DM Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .askph span{flex:none}
 .askw:focus-within .askph,#askq:not(:placeholder-shown)+.askph{display:none}
-.askf input{flex:1;min-height:52px;border-radius:25px;border:0;outline:none;-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
+.askf input{flex:1;min-height:54px;border-radius:27px;border:1.5px solid var(--line);outline:none;-webkit-appearance:none;appearance:none;background:var(--card);color:var(--ink);padding:0 18px;font-size:16px;box-shadow:0 8px 22px rgba(15,23,42,.28)}
+.askf input:focus{border:2px solid var(--acc)}
 .askf button{min-height:50px;padding:0 20px;border-radius:25px;border:0;background:var(--acc);color:#0f172a;font:700 17px "DM Sans",sans-serif;cursor:pointer}
 .askf .askbtn{padding:0;background:none;min-height:0;border-radius:0;flex:none;display:grid;place-items:center;width:84px;height:52px}.askbtn img{display:block;height:42px;width:auto;filter:drop-shadow(0 2px 3px rgba(15,23,42,.25))}.askbtn:active img{transform:scale(.95)}
 .sp-ask .chips{padding:10px 14px 4px;flex-wrap:wrap}
@@ -790,7 +792,7 @@ try{const c=JSON.parse(localStorage.getItem(CACHE)||"null");if(c&&c.length&&CONF
 applyLang();show();
 loadPlaces();
 /* ===== Auto-update: if a newer version is online, reload it (iPhone home-screen apps keep old copies) ===== */
-const APP_VERSION="2026-12-10.11";
+const APP_VERSION="2026-12-10.12";
 function checkVersion(){
   if(location.protocol!=="https:"||!location.hostname.endsWith("github.io"))return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
