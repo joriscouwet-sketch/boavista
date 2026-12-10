@@ -290,24 +290,24 @@ body[data-v=home] .hdr,body[data-v=home] .tabs,body[data-v=menu] .tabs{display:n
 
 <!-- MAP -->
 <style>
-.mapbox{position:relative;margin:4px 16px 0;height:min(64vh,560px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
-#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#map:active{cursor:grabbing}
-.zb{position:absolute;right:10px;top:10px;display:grid;gap:8px}
-.zb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--blue);display:grid;place-items:center;cursor:pointer}
-.legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 18px 0;font-size:14px;color:var(--mute)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-#msel{padding:12px 16px 0}
-.mbtn{margin:0 16px 4px}
+.gmap{position:relative;margin:4px 16px 0;height:min(58vh,520px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--blue2)}
+.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gmap p{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--mute);font-size:15px}
+#msel{padding:12px 16px 0}#msel:empty{display:none}#msel .acts{padding:0}
+.mbtn{margin:12px 16px 0}
+#mlist{gap:8px}
+.mrow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+.mrow b{flex:1;font:700 16px/1.25 "DM Sans",sans-serif}.mrow small{color:var(--mute);font-size:14px;white-space:nowrap}
+.mrow.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 </style>
 <section class="view" id="v-map" hidden>
-<header class="sh"><img class="av" src="img/simon.jpg" alt="Simon"><div><h1 data-k="mapT">Map</h1><p class="bub" data-k="mapB">Drag to move, tap a pin for our tip.</p></div></header>
-<div class="mbtn"><a class="cta" href="https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7"><svg class="ico"><use href="#i-map"/></svg><span data-k="openG">Open the full list in Google Maps</span><svg class="ico"><use href="#i-ext"/></svg></a></div>
+<header class="sh"><img class="av" src="img/simon.jpg" alt="Simon"><div><h1 data-k="mapT">Map</h1><p class="bub" data-k="mapB">Tap a spot below and it pops up on Google Maps.</p></div></header>
 <div class="chips" id="mchips"></div>
-<div class="mapbox"><svg id="map" role="img" aria-label="Map of the Silver Coast with all spots"></svg>
-<div class="zb"><button id="zin" aria-label="Zoom in"><svg class="ico"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="ico"><use href="#i-minus"/></svg></button><button id="zall" aria-label="Whole region"><svg class="ico"><use href="#i-full"/></svg></button></div></div>
-<div class="legend" id="legend"></div>
+<div class="gmap"><p data-k="mapLoad">Google Maps loads here in the live app.</p><iframe id="gmap" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 <div id="msel"></div>
+<div class="mbtn"><a class="cta" href="https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7"><svg class="ico"><use href="#i-map"/></svg><span data-k="openG">Open the full list in Google Maps</span><svg class="ico"><use href="#i-ext"/></svg></a></div>
+<h2 class="sub" data-k="mapList">Tap a spot to show it on the map</h2>
+<div class="list" id="mlist"></div>
 </section>
 
 <!-- CONTACT -->
@@ -360,7 +360,8 @@ const CONFIG={
   mapsList:"https://maps.app.goo.gl/Yx8sgWLdwZCPs64W7",
   instagram:"https://www.instagram.com/boavista_portugal/",
   site:"https://www.boavistaportugal.com/",
-  home:[39.49767,-9.07994]
+  home:[39.49767,-9.07994],
+  myMaps:""  /* Google My Maps id (the mid=... part of the share link): shows all spots on one Google map */
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -380,7 +381,7 @@ beachT:"Beaches",beachB:"Tell us your level and we'll tell you which beach works
 sportT:"Sports",sportB:"Surf, kite, ride, golf — it's all within half an hour.",
 eatT:"Eat & drink",eatB:"A coffee is a euro. So is a beer. Book the popular ones ahead.",
 funT:"Fun",funB:"Medieval towns, a UNESCO monastery and the biggest wave on earth.",
-mapT:"Map",mapB:"Drag to move, tap a pin for our tip.",openG:"Open the full list in Google Maps",
+mapT:"Map",mapB:"Tap a spot below and it pops up on Google Maps.",mapList:"Tap a spot to show it on the map",showAll:"Back to the overview",mapLoad:"Google Maps loads here in the live app.",openG:"Open the full list in Google Maps",
 contT:"Contact",contB:"Ask us — that's the part we enjoy most.",
 all:"All",surf:"Surf",bike:"Bike",walk:"Run & walk",padel:"Padel",other:"Other",swim:"Swim & kids",wing:"Wing & SUP",bars:"Beach bars",
 near:"Near the house",local:"Portuguese",sea:"Fish & seafood",fine:"Fine & world",pizza:"Pizza & Italian",sweet:"Bakery",drink:"Drinks",market:"Markets",
@@ -404,7 +405,7 @@ beachT:"Stranden",beachB:"Zeg ons je niveau en we vertellen je welk strand deze 
 sportT:"Sport",sportB:"Surfen, kiten, fietsen, golf — alles binnen een half uur.",
 eatT:"Eten & drinken",eatB:"Een koffie kost een euro. Een pint ook. Reserveer de populaire adressen.",
 funT:"Fun",funB:"Middeleeuwse stadjes, een UNESCO-klooster en de grootste golf ter wereld.",
-mapT:"Kaart",mapB:"Sleep om te bewegen, tik op een speld voor onze tip.",openG:"Open de volledige lijst in Google Maps",
+mapT:"Kaart",mapB:"Tik hieronder op een plek en ze verschijnt op Google Maps.",mapList:"Tik op een plek om ze op de kaart te tonen",showAll:"Terug naar het overzicht",mapLoad:"Google Maps laadt hier in de live app.",openG:"Open de volledige lijst in Google Maps",
 contT:"Contact",contB:"Vraag het ons — dat is wat we het liefste doen.",
 all:"Alles",surf:"Surf",bike:"Fiets",walk:"Lopen & wandelen",padel:"Padel",other:"Andere",swim:"Zwemmen & kids",wing:"Wing & SUP",bars:"Strandbars",
 near:"Dicht bij huis",local:"Portugees",sea:"Vis & zeevruchten",fine:"Fijn & wereld",pizza:"Pizza & Italiaans",sweet:"Bakker",drink:"Drinken",market:"Markten",
@@ -623,35 +624,21 @@ function ask(){
 }
 $("#askq").addEventListener("input",ask);
 $("#askf").addEventListener("submit",e=>{e.preventDefault();ask();$("#askq").blur();$("#askres").scrollIntoView({behavior:"smooth",block:"nearest"})});
-/* ===== Map ===== */
-const svg=$("#map"),X=lng=>(lng+9.55)/0.80*800,Y=lat=>(39.75-lat)/0.51*660;
-const COAST=[[39.80,-9.005],[39.75,-9.025],[39.70,-9.052],[39.65,-9.068],[39.615,-9.080],[39.606,-9.088],[39.600,-9.076],[39.590,-9.077],[39.570,-9.090],[39.547,-9.113],[39.526,-9.131],[39.515,-9.141],[39.512,-9.147],[39.505,-9.150],[39.480,-9.170],[39.455,-9.200],[39.432,-9.232],[39.421,-9.247],[39.400,-9.285],[39.378,-9.325],[39.374,-9.342],[39.366,-9.352],[39.372,-9.370],[39.368,-9.405],[39.355,-9.412],[39.346,-9.392],[39.335,-9.370],[39.305,-9.345],[39.266,-9.338],[39.20,-9.350]];
-const LAND="M"+X(-8.6)+" "+Y(39.8)+COAST.map(c=>"L"+X(c[1]).toFixed(1)+" "+Y(c[0]).toFixed(1)).join("")+"L"+X(-8.6)+" "+Y(39.2)+"Z";
-const TOWNS=[["Nazaré",39.60,-9.07],["São Martinho",39.512,-9.13],["Foz do Arelho",39.434,-9.22],["Peniche",39.356,-9.38],["Óbidos",39.36,-9.157],["Caldas da Rainha",39.404,-9.137],["Alcobaça",39.548,-8.98],["Batalha",39.66,-8.83],["Leiria",39.744,-8.81],["Berlengas",39.416,-9.515]];
-const PRESETS={all:[400,330,800],nazare:[X(-9.075),Y(39.600),150],smp:[X(-9.12),Y(39.51),220],peniche:[X(-9.35),Y(39.365),220]};
-let vb={x:0,y:0,w:420,h:660},cx=X(-9.12),cy=Y(39.50),mF="all",sel=null,drag=null;
-function setView(c,w){cx=c[0];cy=c[1];vb.w=Math.max(60,Math.min(1100,w));fit()}
-function fit(){const cw=svg.clientWidth||1,ch=svg.clientHeight||1;vb.h=vb.w*ch/cw;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);drawMap()}
-function drawMap(){
-  const k=vb.w/(svg.clientWidth||1);
-  const pts=P.filter(p=>p.lat!=null&&p.lng>-9.6&&p.lng<-8.7&&(mF==="all"||p.cat===mF));
-  const town=TOWNS.map(([n,la,lo])=>`<text x="${X(lo)+8*k}" y="${Y(la)-8*k}" font-size="${13*k}" fill="var(--mute)" font-weight="600" style="paint-order:stroke;stroke:var(--land);stroke-width:${3*k}px">${esc(n)}</text>`).join("");
-  const pins=pts.map(p=>{const on=p.id===sel,r=(on?10:7)*k;return `<g data-i="${p.id}" style="cursor:pointer"><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${18*k}" fill="transparent"/><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="${r}" fill="var(--c${p.cat})" stroke="var(--card)" stroke-width="${(on?3:2)*k}"/></g>`}).join("");
-  const hx=X(CONFIG.home[1]),hy=Y(CONFIG.home[0]),s=k;
-  const home=`<g transform="translate(${hx} ${hy}) scale(${s})"><circle r="17" fill="var(--ink)" stroke="var(--card)" stroke-width="3"/><path d="M-9 1L0-8L9 1V9H-9Z" fill="var(--acc)"/></g><text x="${hx+20*k}" y="${hy+5*k}" font-size="${14*k}" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--land);stroke-width:${3*k}px">Boa Vista</text>`;
-  svg.innerHTML=`<rect x="-500" y="-500" width="1900" height="1700" fill="var(--sea)"/><path d="${LAND}" fill="var(--land)" stroke="#9fc6dc" stroke-width="${1.5*k}"/><ellipse cx="${X(-9.205)}" cy="${Y(39.413)}" rx="${X(-9.17)-X(-9.205)}" ry="${Y(39.40)-Y(39.413)}" fill="var(--sea)"/><ellipse cx="${X(-9.137)}" cy="${Y(39.508)}" rx="${X(-9.127)-X(-9.137)}" ry="${Y(39.503)-Y(39.508)}" fill="var(--sea)"/><circle cx="${X(-9.508)}" cy="${Y(39.414)}" r="5" fill="var(--land)"/>${town}${home}${pins}`;
-}
+/* ===== Map (Google Maps embed) ===== */
+let mF="all",sel=null,mapSrc="";
+const gq=(q,z)=>`https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=${z}&hl=${L}&output=embed`;
+function mapURL(){const p=P.find(x=>x.id===sel);if(p)return gq(p.q||(p.name+", "+p.town+", Portugal"),15);
+  return CONFIG.myMaps?`https://www.google.com/maps/d/embed?mid=${encodeURIComponent(CONFIG.myMaps)}&hl=${L}`:gq("Alfeizerão, Portugal",11)}
+function loadMap(force){const u=mapURL();if(force||u!==mapSrc){mapSrc=u;$("#gmap").src=u}}
 function renderMap(){
-  chips($("#mchips"),["all","b","s","e","f"],mF,k=>{mF=k;renderMap();drawMap()});
-  $("#legend").innerHTML=["b","s","e","f"].map(c=>`<span><i class="dot d-${c}"></i>${esc(t(c))}</span>`).join("")+`<span><i class="dot" style="background:var(--acc);outline:3px solid var(--ink)"></i>Boa Vista</span>`;
-  const p=P.find(x=>x.id===sel);$("#msel").innerHTML=p?card(p):`<p class="empty">${esc(t("tapPin"))}</p>`;
+  chips($("#mchips"),["all","b","s","e","f"],mF,k=>{mF=k;renderMap()});
+  const arr=P.filter(p=>(p.lat!=null||p.q)&&(mF==="all"||p.cat===mF)).sort(byKm);
+  $("#mlist").innerHTML=arr.map(p=>`<button class="mrow${p.id===sel?" on":""}" data-p="${p.id}"><span class="dot d-${p.cat}"></span><b>${esc(nm(p))}</b><small>${esc([p.town,p.km!=null?Math.round(p.km)+" km":""].filter(Boolean).join(" · "))}</small></button>`).join("");
+  const p=P.find(x=>x.id===sel);
+  $("#msel").innerHTML=p?card(p)+`<div class="acts"><button class="btn" id="mall">${ic("i-full")}${esc(t("showAll"))}</button></div>`:"";
 }
-svg.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,cx,cy,m:false};svg.setPointerCapture(e.pointerId)});
-svg.addEventListener("pointermove",e=>{if(!drag)return;const k=vb.w/svg.clientWidth,dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.m=true;if(drag.m){cx=drag.cx-dx*k;cy=drag.cy-dy*k;fit()}});
-svg.addEventListener("pointerup",e=>{if(drag&&!drag.m){const g=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest&&n.closest("[data-i]")).find(Boolean);if(g){sel=g.dataset.i;drawMap();renderMap();$("#msel").scrollIntoView({block:"nearest",behavior:"smooth"})}}drag=null});
-svg.addEventListener("pointercancel",()=>{drag=null});
-$("#zin").onclick=()=>setView([cx,cy],vb.w*.65);$("#zout").onclick=()=>setView([cx,cy],vb.w/.65);$("#zall").onclick=()=>setView(PRESETS.all,PRESETS.all[2]);
-const mapRO=new ResizeObserver(()=>{if(!$("#v-map").hidden)fit()});mapRO.observe(svg);
+$("#mlist").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;sel=b.dataset.p;renderMap();loadMap();$(".gmap").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#msel").addEventListener("click",e=>{if(e.target.closest("#mall")){sel=null;renderMap();loadMap()}});
 /* ===== Contact ===== */
 function renderContact(){
   const g=(id,c)=>{let a=`<a class="btn pri" href="mailto:${esc(c.email)}">${ic("i-mail")}${esc(t("mail"))}</a><button class="btn" data-copy="${esc(c.email)}">${ic("i-copy")}${esc(t("copy"))}</button>`;
@@ -673,7 +660,7 @@ function applyLang(){
   document.documentElement.lang=L;$$("[data-lang]").forEach(b=>b.textContent=L==="en"?"NL":"EN");
   $$("[data-k]").forEach(e=>e.textContent=t(e.dataset.k));
   renderHome();renderHouse();renderBeaches();renderSports();renderEat();renderFun();renderMap();renderContact();
-  if(!$("#v-map").hidden)drawMap();
+  if(!$("#v-map").hidden)loadMap(true);
 }
 $$("[data-lang]").forEach(b=>b.onclick=()=>{L=L==="en"?"nl":"en";try{localStorage.setItem("bv-lang",L)}catch(e){}applyLang()});
 const VIEWS=["home","menu","house","beaches","sports","eat","fun","map","contact"];
@@ -683,7 +670,7 @@ function show(){
   $$(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v==="beaches")renderBeaches();
   window.scrollTo(0,0);
-  if(v==="map")requestAnimationFrame(fit);
+  if(v==="map")loadMap();
 }
 addEventListener("hashchange",show);
 applyLang();show();
