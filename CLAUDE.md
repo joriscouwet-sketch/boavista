@@ -41,6 +41,7 @@ Gevolg:
 3. Nieuwe of gewijzigde tekst komt in beide talen in `const UI={`: `en` en `nl`. Elke plek heeft ook een `en`- en een `nl`-tekst.
 4. Maak per wijziging een aparte commit met een duidelijke Nederlandse omschrijving.
 5. Gebruik geen bundler of framework, en splits het bestand niet op zonder overleg.
+6. **Vlak vóór het mergen:** haal de laatste `main` binnen en zet het versienummer hoger dan wat op dat moment op `main` staat, in `index.html` én in `version.json`. Er kan meer dan één persoon aan deze app werken. Kiezen twee pull requests hetzelfde versienummer, dan merget GitHub de tweede zonder conflict, maar krijgen gasten met de app op hun beginscherm die tweede wijziging niet. Geeft GitHub een conflict, los het dan op in de sessie en controleer daarna het versienummer opnieuw.
 
 ## Waar staat wat in `index.html`
 - `const CONFIG={` – namen en contact van Kristoff (B) en Simon (A), wifi, links (Google Maps-lijst, Instagram, website), locatie van het huis, `api` (Apps Script), `sheet` (link naar de sheet), `myMaps`.
